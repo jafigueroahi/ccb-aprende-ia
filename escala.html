@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>CCB Escala IA · Prototipo conceptual</title><meta name="description" content="Una junta directiva de inteligencia artificial para cada emprendedor de Bogotá-Región. Prototipo conceptual."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{
+  --rojo:#DD0034; --rojo-osc:#B0002A; --rojo-claro:#FFE8EE;
+  --noche:#0B2D43; --azul:#2377A1; --azul-claro:#E3F2F9; --celeste:#F0FDFF;
+  --tinta:#212529; --gris:#626262; --gris-2:#8A8A8A; --linea:#E3E7EA; --fondo:#FFFFFF; --suave:#F6F8FA;
+  --chat-fondo:#EAE3D8; --chat-yo:#D9FDD3; --chat-bot:#FFFFFF; --chat-barra:#0B2D43;
+  --ia:#7B3FE4; --ia-claro:#F1EAFE;
+  --radio:18px; --sombra:0 18px 50px rgba(11,45,67,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Raleway,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.contenedor{width:min(1180px,100% - 32px);margin-inline:auto}
+
+/* Aviso */
+.aviso{background:var(--noche);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.aviso b{color:#FFD3DD}
+
+/* Navegación */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.nav .contenedor{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--noche);text-decoration:none;font-size:18px;white-space:nowrap}
+.marca .sello{width:34px;height:34px;border-radius:10px;background:var(--rojo);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.marca small{display:block;font-size:11px;font-weight:600;color:var(--gris);letter-spacing:.02em}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--noche)}
+.nav ul a:hover,.nav ul a.activo{background:var(--rojo-claro);color:var(--rojo)}
+@media (max-width:900px){.nav ul{display:none}}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--noche) 0%,#123f5c 55%,var(--azul) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--rojo);opacity:.9}
+.hero::before{content:"";position:absolute;right:120px;bottom:-160px;width:300px;height:300px;border-radius:50%;border:40px solid rgba(255,255,255,.08)}
+.hero .contenedor{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:72px 0 80px}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.etiqueta .punto{width:8px;height:8px;border-radius:50%;background:#FF5C82;box-shadow:0 0 0 4px rgba(255,92,130,.25)}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:18px 0 16px;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#FFB3C4}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:600px;opacity:.92;margin:0 0 28px}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.btn-rojo{background:var(--rojo);color:#fff}.btn-rojo:hover{background:var(--rojo-osc)}
+.btn-borde{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}.btn-borde:hover{background:rgba(255,255,255,.1)}
+.hero-cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cifra{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radio);padding:20px}
+.cifra b{display:block;font-size:34px;font-weight:800;line-height:1}
+.cifra span{font-size:14px;opacity:.85}
+@media (max-width:900px){.hero .contenedor{grid-template-columns:1fr;padding:48px 0 56px}.hero::after{width:260px;height:260px;right:-120px;top:-100px}}
+
+/* Secciones */
+section{padding:84px 0}
+.titulo-sec{max-width:760px;margin-bottom:40px}
+.sobre{color:var(--rojo);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.titulo-sec h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;margin:8px 0 12px;color:var(--noche);font-weight:800;letter-spacing:-.01em}
+.titulo-sec p{font-size:18px;color:var(--gris);margin:0}
+.fondo-celeste{background:var(--celeste)}
+.fondo-suave{background:var(--suave)}
+
+/* Metáfora */
+.metafora{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:stretch}
+.meta-card{border-radius:var(--radio);padding:28px;border:1px solid var(--linea);background:#fff}
+.meta-card.hoy{background:#fff}
+.meta-card.manana{background:var(--noche);color:#fff;border:0;box-shadow:var(--sombra)}
+.meta-card h3{margin:0 0 8px;font-size:22px}
+.meta-card .ico{font-size:34px}
+.meta-card ul{margin:12px 0 0;padding-left:18px}
+.flecha{display:grid;place-items:center;font-size:40px;color:var(--rojo);font-weight:800}
+@media (max-width:800px){.metafora{grid-template-columns:1fr}.flecha{transform:rotate(90deg)}}
+
+/* Pilares */
+.pilares{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pilar{background:#fff;border-radius:var(--radio);padding:22px;border:1px solid var(--linea);position:relative;overflow:hidden}
+.pilar .num{font-size:13px;font-weight:800;color:var(--rojo)}
+.pilar h3{font-size:18px;margin:6px 0 8px;color:var(--noche)}
+.pilar p{font-size:14px;color:var(--gris);margin:0 0 12px}
+.chip-ia{display:inline-flex;gap:6px;align-items:flex-start;background:var(--ia-claro);color:var(--ia);font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:10px;line-height:1.35}
+@media (max-width:1050px){.pilares{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pilares{grid-template-columns:1fr}}
+
+/* Demo chat */
+.demo{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
+@media (max-width:950px){.demo{grid-template-columns:1fr;justify-items:center}}
+.dias{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dia{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:14px;color:var(--noche);cursor:pointer}
+.dia.activo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.telefono{width:360px;max-width:100%;height:720px;border-radius:46px;background:#111;padding:12px;box-shadow:var(--sombra);position:relative}
+.pantalla{width:100%;height:100%;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat-fondo)}
+.barra-estado{background:var(--chat-barra);color:#fff;font-size:12px;display:flex;justify-content:space-between;padding:10px 22px 0;font-weight:600}
+.cabecera-chat{background:var(--chat-barra);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px 12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.cabecera-chat b{font-size:15px;display:flex;align-items:center;gap:5px}
+.verif{width:15px;height:15px;border-radius:50%;background:#25D366;display:inline-grid;place-items:center;font-size:10px;color:#fff}
+.cabecera-chat small{display:block;font-size:12px;opacity:.8}
+.mensajes{flex:1;overflow-y:auto;padding:14px 10px 18px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(rgba(11,45,67,.05) 1px,transparent 1px);background-size:16px 16px;scroll-behavior:smooth}
+.fecha{align-self:center;background:#fff;color:var(--gris);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;margin:4px 0 6px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg{max-width:84%;padding:7px 10px 18px;border-radius:10px;font-size:14px;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:entra .35s ease both;word-wrap:break-word}
+.msg .hora{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
+.msg.bot{background:var(--chat-bot);align-self:flex-start;border-top-left-radius:2px}
+.msg.yo{background:var(--chat-yo);align-self:flex-end;border-top-right-radius:2px}
+.msg.yo .hora::after{content:" ✓✓";color:#53BDEB}
+.msg .fuente{display:block;margin-top:6px;padding:6px 8px;background:var(--azul-claro);border-left:3px solid var(--azul);border-radius:6px;font-size:12px;color:var(--noche)}
+.msg .opciones{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.msg .opciones span{display:block;text-align:center;border-top:1px solid var(--linea);padding-top:6px;color:#027EB5;font-weight:600;font-size:13.5px}
+.audio{display:flex;align-items:center;gap:8px;min-width:210px}
+.audio .play{width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.msg.yo .audio .play{background:#00A884}
+.onda{flex:1;height:22px;background:repeating-linear-gradient(90deg,#8696A0 0 2px,transparent 2px 5px);mask:linear-gradient(90deg,#000 0 100%);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 8h100v4H0z M5 5h3v10H5z M15 2h3v16h-3z M30 6h3v8h-3z M45 1h3v18h-3z M60 4h3v12h-3z M75 7h3v6h-3z M88 3h3v14h-3z' fill='%23000'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;opacity:.8}
+.audio small{font-size:11px;color:#667781}
+.transcripcion{display:block;font-size:12px;color:var(--gris);font-style:italic;margin-top:5px}
+.foto{width:220px;height:140px;border-radius:8px;background:linear-gradient(160deg,#F7D9A8,#D9A066 60%,#A0652F);display:grid;place-items:center;font-size:44px;margin-bottom:4px}
+.tarjeta-cert{border:2px solid var(--rojo);border-radius:10px;padding:10px;text-align:center;background:linear-gradient(180deg,#fff, #FFF5F7)}
+.tarjeta-cert b{color:var(--rojo);display:block;font-size:13px}
+.escribiendo{align-self:flex-start;background:#fff;padding:10px 14px;border-radius:10px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.escribiendo i{width:7px;height:7px;border-radius:50%;background:#90A4AE;animation:salta 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+.entrada{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#F0F2F5}
+.entrada div{flex:1;background:#fff;border-radius:20px;padding:9px 14px;color:var(--gris-2);font-size:14px}
+.entrada span{width:38px;height:38px;border-radius:50%;background:#00A884;display:grid;place-items:center;color:#fff}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes salta{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+
+.panel-ia{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:26px;box-shadow:var(--sombra);width:100%}
+.panel-ia h3{margin:0 0 4px;color:var(--noche);font-size:22px}
+.panel-ia .sub{color:var(--gris);margin:0 0 18px}
+.eventos-ia{display:flex;flex-direction:column;gap:10px;min-height:300px}
+.evento{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--ia-claro);border:1px solid #E1D3FC;animation:entra .4s ease both}
+.evento .ico{width:36px;height:36px;border-radius:10px;background:var(--ia);color:#fff;display:grid;place-items:center;font-size:17px;flex:none}
+.evento b{display:block;color:#3B1A80;font-size:14.5px}
+.evento span{font-size:13.5px;color:#4B3A6E}
+.controles{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn-claro{background:var(--suave);color:var(--noche);border:1px solid var(--linea)}
+.btn-claro:hover{background:var(--azul-claro)}
+.leyenda{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--gris);margin-top:16px}
+.leyenda i{width:12px;height:12px;border-radius:4px;background:var(--ia);display:inline-block}
+
+/* Panel CCB */
+.consola{background:#fff;border-radius:22px;box-shadow:var(--sombra);overflow:hidden;border:1px solid var(--linea)}
+.consola-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--noche);color:#fff;gap:12px;flex-wrap:wrap}
+.consola-top .marca{color:#fff;font-size:16px;white-space:normal;min-width:0}
+body{overflow-x:hidden}
+.consola-top .marca small{color:rgba(255,255,255,.7)}
+.usuario{display:flex;align-items:center;gap:10px;font-size:13px}
+.usuario .avatar{width:32px;height:32px;font-size:12px;background:var(--azul)}
+.consola-cuerpo{display:grid;grid-template-columns:220px 1fr;min-height:560px}
+.lateral{background:var(--suave);border-right:1px solid var(--linea);padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.lateral button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--noche)}
+.lateral button:hover{background:#fff}
+.lateral button.activo{background:#fff;color:var(--rojo);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.lateral .grupo{font-size:11px;font-weight:800;color:var(--gris-2);text-transform:uppercase;letter-spacing:.08em;padding:12px 12px 4px}
+.lateral .nuevo{margin-left:auto;font-size:10px;background:var(--ia);color:#fff;padding:2px 6px;border-radius:6px;font-weight:800}
+.vista{padding:24px;display:none}
+.vista.activa{display:block;animation:entra .3s ease both}
+.vista h3{margin:0 0 4px;color:var(--noche);font-size:22px}
+.vista .sub{color:var(--gris);margin:0 0 20px;font-size:14.5px}
+@media (max-width:860px){.consola-cuerpo{grid-template-columns:1fr}.lateral{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--linea)}.lateral .grupo{display:none}.lateral button{white-space:nowrap}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{border:1px solid var(--linea);border-radius:14px;padding:16px}
+.kpi span{font-size:13px;color:var(--gris);font-weight:600}
+.kpi b{display:block;font-size:28px;color:var(--noche);font-weight:800;margin:4px 0 2px}
+.kpi small{font-size:12.5px;font-weight:700;color:#0E8A5F}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.rejilla-2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:760px){.rejilla-2{grid-template-columns:1fr}}
+.caja{border:1px solid var(--linea);border-radius:14px;padding:18px}
+.caja h4{margin:0 0 12px;color:var(--noche);font-size:15.5px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.barra-fila{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:13.5px;margin:9px 0}
+.barra{height:10px;background:var(--suave);border-radius:999px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--azul);border-radius:999px;transform-origin:left;animation:crece 1s ease both}
+.barra.roja i{background:var(--rojo)}
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.alerta-ia{display:flex;gap:10px;background:var(--ia-claro);border-radius:12px;padding:12px;margin-top:10px;font-size:13.5px;color:#3B1A80}
+.alerta-ia b{display:block}
+.tabla{width:100%;border-collapse:collapse;font-size:14px}
+.tabla th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris-2);padding:10px;border-bottom:1px solid var(--linea)}
+.tabla td{padding:12px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+.estado{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.estado.revision{background:#FFF4D6;color:#8A5B00}
+.estado.aprobado{background:#DDF6EA;color:#0E7A52}
+.estado.generando{background:var(--ia-claro);color:var(--ia)}
+.mini-btn{border:1px solid var(--linea);background:#fff;border-radius:8px;padding:5px 10px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--noche)}
+.mini-btn.primario{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+.subida{border:2px dashed #C9D3DA;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:16px;background:var(--celeste)}
+.subida .ico{font-size:30px}
+.flujo{position:relative;background:var(--suave);border-radius:14px;padding:24px;overflow-x:auto}
+.flujo-fila{display:flex;align-items:center;gap:0;min-width:820px}
+.nodo{background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px;width:150px;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.04);flex:none}
+.nodo b{display:block;color:var(--noche);font-size:13.5px;margin-bottom:2px}
+.nodo span{color:var(--gris);font-size:12px}
+.nodo.ia{border-color:var(--ia);background:var(--ia-claro)}
+.nodo.ia b{color:var(--ia)}
+.nodo.rojo{border-color:var(--rojo)}
+.conector{flex:1;min-width:24px;height:2px;background:#B8C4CC;position:relative}
+.conector::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:#B8C4CC}
+.ramas{display:flex;gap:16px;margin-top:18px;min-width:820px;padding-left:330px}
+.casos{display:flex;flex-direction:column;gap:10px}
+.caso{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid var(--linea);border-radius:14px;padding:14px}
+.caso .avatar{background:var(--azul)}
+.caso p{margin:2px 0 0;font-size:13.5px;color:var(--gris)}
+.prioridad{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.prioridad.alta{background:var(--rojo-claro);color:var(--rojo)}
+.prioridad.media{background:#FFF4D6;color:#8A5B00}
+.resumen-ia{background:var(--ia-claro);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;color:#3B1A80}
+.mapa{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mapa div{border-radius:8px;padding:10px 6px;font-size:11.5px;font-weight:700;color:#fff;text-align:center;line-height:1.2}
+.nota-base{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--gris);margin-top:18px;padding:12px 14px;background:var(--suave);border-radius:12px}
+
+/* Arquitectura */
+.capas{display:grid;gap:12px}
+.capa{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;border-radius:var(--radio);padding:20px 22px;background:#fff;border:1px solid var(--linea)}
+.capa h3{margin:0;font-size:17px;color:var(--noche)}
+.capa h3 small{display:block;font-size:12px;font-weight:700;margin-top:4px}
+.capa .items{display:flex;flex-wrap:wrap;gap:8px}
+.capa .items span{background:var(--suave);border:1px solid var(--linea);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--noche)}
+.capa.ia{background:linear-gradient(135deg,#F7F2FF,#fff);border-color:#D9C7FB}
+.capa.ia h3 small{color:var(--ia)}
+.capa.ia .items span{background:#fff;border-color:#D9C7FB;color:#3B1A80}
+.capa.base h3 small{color:#0E7A52}
+.capa.canal h3 small{color:var(--rojo)}
+@media (max-width:760px){.capa{grid-template-columns:1fr}}
+
+/* Piloto */
+.metas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.meta{background:#fff;border-radius:var(--radio);padding:24px;border-top:5px solid var(--rojo);box-shadow:0 6px 20px rgba(11,45,67,.06)}
+.meta b{font-size:38px;color:var(--noche);font-weight:800;display:block;line-height:1}
+.meta span{color:var(--gris);font-size:15px}
+@media (max-width:760px){.metas{grid-template-columns:1fr 1fr}}
+.linea-tiempo{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;position:relative}
+.linea-tiempo::before{content:"";position:absolute;top:15px;left:12%;right:12%;height:3px;background:var(--linea)}
+.hito{text-align:center;position:relative;padding:0 10px}
+.hito i{width:32px;height:32px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;margin:0 auto 10px;color:#fff;font-style:normal;font-weight:800;font-size:14px;box-shadow:0 0 0 6px var(--celeste)}
+.hito b{display:block;color:var(--noche)}
+.hito span{font-size:14px;color:var(--gris)}
+@media (max-width:760px){.linea-tiempo{grid-template-columns:1fr 1fr;row-gap:24px}.linea-tiempo::before{display:none}}
+
+footer{background:var(--noche);color:rgba(255,255,255,.8);padding:40px 0;font-size:14px}
+footer .contenedor{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#fff}
+
+/* Extensiones de Escala IA sobre el sistema visual de Aprende IA. */
+body{overflow-x:visible}section[id]{scroll-margin-top:90px}button,a{touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ia);outline-offset:4px}
+.nav ul a{padding:8px;font-size:13px}.nav .regreso{font-size:13px;font-weight:700;color:var(--rojo);white-space:nowrap}.nav .marca{font-size:16px}.nav .contenedor{gap:12px}
+.equipo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.agente{background:white;border:1px solid var(--linea);border-radius:var(--radio);padding:24px}.agente h3{color:var(--noche);font-size:18px;margin:12px 0 8px}.agente p{color:var(--gris);font-size:14px}.agente .ico{font-size:30px}.agente.jefe{background:var(--noche);color:white;border-top:5px solid var(--rojo)}.agente.jefe h3,.agente.jefe p{color:white}.agente .chip-ia{margin-top:8px}
+.demo>*,.consola-cuerpo>*,.rejilla-2>*,.metafora>*,.capa>*,.evento>*{min-width:0}.demo{grid-template-columns:minmax(0,380px) minmax(0,1fr)}.etiqueta-agente{display:block;font-size:11px;font-weight:800;margin-bottom:5px;color:var(--agente,var(--ia));border-left:3px solid currentColor;padding-left:6px}.msg.junta{border:2px solid var(--ia);max-width:94%}.msg{max-width:92%}.adjunto{display:block;width:100%;background:var(--suave);border:1px solid var(--linea);border-radius:9px;padding:9px;color:var(--noche);font:600 12px Raleway,sans-serif;text-align:left;cursor:pointer;margin-top:8px}.opciones button{background:none;border:0;border-top:1px solid var(--linea);color:#027EB5;font:700 13px Raleway,sans-serif;padding:8px;cursor:pointer}.opciones button:disabled{opacity:.65;cursor:default}.estado-demo{font-size:12px;color:var(--gris);margin:10px 0 0}.resumen-momento{border-left:3px solid var(--rojo);padding-left:14px;margin:16px 0;color:var(--noche)}
+.tablero-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.etapas{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 14px;margin-bottom:20px}.etapa{min-width:148px;flex:1;padding:12px;border:1px solid var(--linea);border-radius:12px;background:var(--suave);font-size:12px}.etapa b{display:block;font-size:13px;color:var(--noche);margin-bottom:6px}.etapa.actual{border:2px solid var(--rojo);background:var(--rojo-claro)}.etapa small{display:block;color:var(--rojo);font-weight:800;margin-top:6px}.semaforos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.semaforo{border:1px solid var(--linea);border-radius:12px;padding:16px;font-size:14px}.semaforo b{display:block;margin-bottom:6px}.semaforo small{color:var(--gris)}.semaforo.rojo{border-top:4px solid var(--rojo)}.semaforo.amarillo{border-top:4px solid #DBA320}.semaforo.verde{border-top:4px solid #0E8A5F}.tabla-scroll{overflow-x:auto}.tabla-scroll table{min-width:540px}.tarea{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--linea);font-size:14px}.tarea input{accent-color:var(--rojo);width:18px;height:18px;flex:none}.tarea small{display:block;color:var(--gris)}.biblioteca{display:grid;gap:8px}.feed{list-style:none;padding:0;margin:0}.feed li{padding:14px 0;border-bottom:1px solid var(--linea);font-size:14px}.feed .chip-ia{margin-bottom:6px}.feed p{margin:4px 0;color:var(--gris)}.progreso{height:8px;background:var(--linea);border-radius:20px;overflow:hidden;margin:10px 0}.progreso span{display:block;height:100%;background:var(--ia);transition:width .2s}.consola .barra-fila{grid-template-columns:minmax(90px,150px) minmax(30px,1fr) 40px}.criterios{padding-left:20px;font-size:14px}.criterios li{margin:12px 0}.vista .caso{grid-template-columns:1fr auto}.vista .caso .resumen-ia{margin-bottom:10px}.botones-caso{display:flex;gap:8px;flex-wrap:wrap}.capa .items span{overflow-wrap:anywhere}.metas .meta b{font-size:34px}
+dialog{border:1px solid var(--linea);border-radius:var(--radio);padding:24px;max-width:min(650px,calc(100% - 32px));width:650px;max-height:85vh;color:var(--tinta);box-shadow:var(--sombra)}dialog::backdrop{background:rgba(11,45,67,.6)}.dialog-head{display:flex;align-items:start;justify-content:space-between;gap:16px}dialog h3{color:var(--noche);margin-top:0}dialog .cerrar{font:700 18px Raleway;border:0;background:var(--suave);border-radius:50%;width:34px;height:34px;cursor:pointer;flex:none}.documento{background:var(--suave);border-radius:12px;padding:18px;margin:16px 0;line-height:1.7}.documento p{margin:8px 0}.pieza{border-radius:12px;background:var(--noche);color:white;padding:24px;margin:12px 0}.pieza strong{display:block;font-size:26px;color:#FFB3C4}.notificacion{font-size:13px;color:var(--ia);min-height:24px;margin-top:12px}.ritual{margin-top:24px}.solo-movil{display:none}
+@media(max-width:1100px){.nav ul a{padding:8px 5px;font-size:12px}.nav .marca small{font-size:10px}}
+@media(max-width:950px){.demo{grid-template-columns:minmax(0,1fr)}.nav ul{display:none}.equipo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.equipo-grid,.semaforos{grid-template-columns:1fr}.nav .marca{font-size:14px}.nav .marca small{font-size:9px}.nav .regreso{font-size:11px}.nav .sello{width:28px;height:28px}.nav .contenedor{width:calc(100% - 24px);gap:7px}.vista{padding:16px}.panel-ia{padding:18px}.telefono{height:710px}.audio{min-width:0}.evento{padding:12px;gap:8px}.hero-cifras .cifra{padding:18px}.kpi{padding:12px}.kpi b{font-size:24px}.caso{grid-template-columns:1fr!important}.metas{grid-template-columns:1fr}.hero .etiqueta{font-size:12px}.consola-top{padding:14px}.consola-top .marca{font-size:14px}.btn{padding:11px 16px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html,.mensajes{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="aviso">Prototipo conceptual. Propuesta para la Cámara de Comercio de Bogotá. No es un servicio oficial de la CCB; los datos, nombres y cifras son ilustrativos.</div>
+<header class="nav"><nav class="contenedor" aria-label="Navegación principal"><a class="marca" href="#inicio"><span class="sello">IA</span><span>CCB Escala IA<small>Su equipo directivo de inteligencia artificial</small></span></a><ul><li><a href="#concepto">Concepto</a></li><li><a href="#equipo">El equipo</a></li><li><a href="#experiencia">Experiencia</a></li><li><a href="#tablero">Tablero</a></li><li><a href="#panel">Consola CCB</a></li><li><a href="#piloto">Piloto</a></li></ul><a class="regreso" href="index.html">← Aprende IA</a></nav></header>
+<main>
+<section class="hero" id="inicio" style="padding:0"><div class="contenedor"><div><span class="etiqueta"><span class="punto"></span> Propuesta 02 de 03 · De emprendedor a empresario</span><h1>Una junta directiva de <em>inteligencia artificial</em> para cada emprendedor de Bogotá-Región</h1><p class="lead">Nueve agentes expertos que conocen su negocio, trabajan para él todos los días y lo llevan, con un plan y metas verificables, de emprendedor a empresario.</p><div class="botones"><a class="btn btn-rojo" href="#experiencia">▶ Vivir la experiencia</a><a class="btn btn-borde" href="#panel">Ver la consola CCB</a></div></div><div class="hero-cifras"><div class="cifra"><b>9</b><span>agentes que trabajan como un equipo</span></div><div class="cifra"><b>90 días</b><span>de plan con metas verificables</span></div><div class="cifra"><b>7</b><span>etapas de desarrollo empresarial</span></div><div class="cifra"><b>24/7</b><span>acompañamiento de IA propuesto</span></div></div></div></section>
+<section id="concepto"><div class="contenedor"><div class="titulo-sec"><span class="sobre">El concepto</span><h2>Del hombre orquesta al presidente de su propia empresa</h2><p>El emprendedor conserva las decisiones. Su equipo directivo de IA le ayuda a convertirlas en resultados.</p></div><div class="metafora"><div class="meta-card hoy"><div class="ico">🎭</div><h3>Hoy: el hombre orquesta</h3><ul><li>Gerente, contador, vendedor, publicista y abogado a la vez.</li><li>Apaga incendios y pospone el crecimiento.</li><li>Recibe consejos, pero debe hacer todo solo.</li></ul></div><div class="flecha" aria-hidden="true">→</div><div class="meta-card manana"><div class="ico">🧭</div><h3>Con Escala IA: el presidente</h3><ul><li>Una junta directiva que conoce su negocio.</li><li>Un plan, entregables listos y seguimiento cada semana.</li><li><b>Él decide; el equipo ejecuta con él.</b></li></ul></div></div><div class="titulo-sec" style="margin-top:64px"><span class="sobre">Cinco pilares</span><h2>Un equipo que se ocupa del siguiente paso</h2></div><div class="pilares">
+<article class="pilar"><span class="num">01</span><h3>Me conocen</h3><p>El diagnóstico empieza con una conversación: audios, fotos y cifras.</p><span class="chip-ia">✦ Diagnóstico multimodal y memoria del negocio.</span></article><article class="pilar"><span class="num">02</span><h3>Tengo un plan</h3><p>Sé qué hacer primero y cómo medir mi avance.</p><span class="chip-ia">✦ El Gerente de Crecimiento genera un plan de 90 días.</span></article><article class="pilar"><span class="num">03</span><h3>Me entregan el trabajo hecho</h3><p>Hojas de costos, flujo de caja, guiones, campañas y pitch.</p><span class="chip-ia">✦ Produce entregables que puedo revisar y usar.</span></article><article class="pilar"><span class="num">04</span><h3>Me cuidan</h3><p>El equipo se anticipa a los problemas y pide apoyo cuando hace falta.</p><span class="chip-ia">✦ Seguimiento proactivo, alertas predictivas y asesor humano.</span></article><article class="pilar"><span class="num">05</span><h3>Subo de nivel</h3><p>Mi avance abre programas CCB, financiación y CCB Conecta IA.</p><span class="chip-ia">✦ Verifica evidencias y certifica el paso de etapa en la ruta propuesta.</span></article></div></div></section><section id="equipo" class="fondo-suave"><div class="contenedor"><div class="titulo-sec"><span class="sobre">El equipo</span><h2>Nueve expertos. Un solo plan.</h2><p>El Gerente de Crecimiento coordina a los demás agentes. Marta conversa con su equipo sin tener que repartir el trabajo.</p></div><div class="equipo-grid"><article class="agente jefe"><span class="ico" aria-hidden="true">🧭</span><h3>Gerente de Crecimiento</h3><p>Orquestador: diagnóstico, plan de 90 días y junta semanal. Coordina las prioridades de los ocho especialistas.</p><span class="chip-ia">✦ Entrega: plan y reporte semanal</span></article><article class="agente "><span class="ico" aria-hidden="true">📝</span><h3>Formalización y trámites</h3><p>Organiza los pasos y documentos para la matrícula y el RUT. Orientación general tributaria, con remisión a un profesional.</p><span class="chip-ia">✦ Entrega: ruta y lista de chequeo</span></article><article class="agente "><span class="ico" aria-hidden="true">📊</span><h3>Finanzas y financiación</h3><p>Prepara costos, flujo de caja y escenarios de financiación. Orientación general; las decisiones se revisan con un profesional financiero.</p><span class="chip-ia">✦ Entrega: hoja de costos y flujo de caja</span></article><article class="agente "><span class="ico" aria-hidden="true">📣</span><h3>Mercadeo y ventas</h3><p>Convierte oportunidades en campañas, piezas listas y conversaciones comerciales.</p><span class="chip-ia">✦ Entrega: campaña y guiones de venta</span></article><article class="agente "><span class="ico" aria-hidden="true">⚖️</span><h3>Legal y propiedad intelectual</h3><p>Orientación general sobre marca y asuntos legales. Remite a un profesional para evaluar el caso.</p><span class="chip-ia">✦ Entrega: guía de preguntas y remisión</span></article><article class="agente "><span class="ico" aria-hidden="true">👥</span><h3>Talento y organización</h3><p>Ayuda a distribuir responsabilidades y preparar el crecimiento del equipo.</p><span class="chip-ia">✦ Entrega: perfiles de cargo y organigrama</span></article><article class="agente "><span class="ico" aria-hidden="true">💻</span><h3>Tecnología y transformación digital</h3><p>Identifica herramientas prácticas y procesos que vale la pena automatizar.</p><span class="chip-ia">✦ Entrega: hoja de ruta digital</span></article><article class="agente "><span class="ico" aria-hidden="true">🌎</span><h3>Mercados e internacionalización</h3><p>Explora nuevos clientes, canales y mercados; prepara al negocio para presentarse.</p><span class="chip-ia">✦ Entrega: mapa de oportunidades y pitch</span></article><article class="agente "><span class="ico" aria-hidden="true">🌱</span><h3>Sostenibilidad e impacto</h3><p>Encuentra oportunidades para reducir desperdicios y medir el impacto del negocio.</p><span class="chip-ia">✦ Entrega: plan de ahorro y medición</span></article></div><div class="alerta-ia ritual"><span>📅</span><div><b>La junta semanal · Cada lunes, un informe de un minuto por WhatsApp</b>Logros, reporte de cada agente, alertas y tres tareas. El emprendedor aprueba, ajusta o pide ayuda.</div></div></div></section>
+<section id="experiencia" class="fondo-celeste"><div class="contenedor"><div class="titulo-sec"><span class="sobre">La experiencia</span><h2>90 días con Marta, panadera en Kennedy</h2><p>Viene de CCB Aprende IA. Ahora su equipo la acompaña de Primeras ventas a Crecimiento. Caso ilustrativo: elija un momento y vea cómo colaboran sus agentes.</p></div><div class="dias" id="momentos" role="group" aria-label="Momentos de la experiencia"></div><div class="demo"><div class="telefono" aria-label="Simulación de WhatsApp"><div class="pantalla"><div class="barra-estado"><span>8:00</span><span>●●● 5G ▮</span></div><div class="cabecera-chat"><span aria-hidden="true">‹</span><div class="avatar">IA</div><div><b>CCB Escala IA</b><small id="estado-chat">Equipo de IA · Simulación</small></div></div><div class="mensajes" id="mensajes" role="log" aria-label="Conversación ilustrativa" aria-live="polite"></div><div class="entrada"><div>Conversación de demostración</div><span aria-hidden="true">🎤</span></div></div></div><aside class="panel-ia"><span class="sobre">Qué hace la IA</span><h3 id="titulo-momento"></h3><p class="resumen-momento" id="resumen-momento"></p><div class="eventos-ia" id="eventos"></div><div class="controles"><button class="btn btn-rojo" id="reproducir">▶ Reproducir</button><button class="btn btn-claro" id="completo">Mostrar completo</button><button class="btn btn-claro" id="siguiente">Siguiente momento →</button></div><p class="estado-demo">Audios, archivos y respuestas simulados. Las opciones permiten explorar el caso; no se envía información.</p><div class="leyenda"><i></i> Colaboración y entregables generados por IA</div></aside></div></div></section>
+<section id="tablero"><div class="contenedor"><div class="titulo-sec"><span class="sobre">Tablero del emprendedor · Vista web</span><h2>Mi negocio, mi plan y mi equipo en un solo lugar</h2><p>Una fotografía de la semana 2 de Marta. Marque tareas y abra los entregables para explorar el tablero.</p></div><div class="consola"><div class="consola-top"><span class="marca"><span class="sello">IA</span><span>Panadería de Marta<small>Kennedy · Datos ilustrativos · Semana 2</small></span></span><span class="usuario">Meta: Crecimiento en 90 días</span></div><div style="padding:24px"><div class="tablero-head"><div><b>Tu ruta de crecimiento</b><br><small>Cada paso requiere evidencias verificables.</small></div><span class="estado revision">Etapa actual: Primeras ventas</span></div><div class="etapas" aria-label="Siete etapas del negocio"><div class="etapa " ><b>1. Idea</b>Problema y cliente definidos</div><div class="etapa " ><b>2. Validación</b>Clientes que pagaron</div><div class="etapa " ><b>3. Formalización</b>Matrícula y RUT al día</div><div class="etapa actual" aria-current=step><b>4. Primeras ventas</b>Ventas recurrentes; conoce costos y margen<small>ESTÁS AQUÍ</small></div><div class="etapa " ><b>5. Crecimiento</b>Ventas crecen 3 meses seguidos y ≥1 empleado</div><div class="etapa " ><b>6. Escalamiento</b>Nuevo canal, mercado, punto o financiación</div><div class="etapa " ><b>7. Empresa consolidada</b>Operación sostenible y procesos estables (criterio propuesto)</div></div><div class="semaforos"><div class="semaforo rojo"><b>🔴 Finanzas · Prioridad</b><small>Pan tajado con margen negativo; corregir costo y caja.</small></div><div class="semaforo amarillo"><b>🟡 Ventas · En marcha</b><small>Meta: vender 20 % más y lograr un cliente institucional.</small></div><div class="semaforo verde"><b>🟢 Formalización · Al día</b><small>Matrícula y RUT revisados en este caso ilustrativo.</small></div></div><div class="rejilla-2"><div class="caja"><h4>Plan de 90 días <span class="estado generando">Gerente IA</span></h4><p id="avance-tareas" style="font-size:13px"></p><div class="progreso"><span id="barra-tareas"></span></div><label class="tarea"><input type="checkbox" checked><span>Organizar la caja y separar gastos<small>Semanas 1–2 · Finanzas · Evidencia: registro diario</small></span></label><label class="tarea"><input type="checkbox" checked><span>Validar costos por producto<small>Semana 2 · Marta y Finanzas · Evidencia: hoja revisada</small></span></label><label class="tarea"><input type="checkbox"><span>Vender 20 % más frente al inicio<small>Día 90 · Ventas · Evidencia: ventas mensuales</small></span></label><label class="tarea"><input type="checkbox"><span>Conseguir un cliente institucional<small>Semanas 4–12 · Mercadeo · Evidencia: pedido pagado</small></span></label><label class="tarea"><input type="checkbox"><span>Verificar el paso a Crecimiento<small>Día 90 · Gerente · 3 meses de alza y ≥1 empleado</small></span></label></div><div class="caja"><h4>Biblioteca de entregables</h4><div class="biblioteca"><button class="adjunto" data-doc="costos">📊 Hoja de costos · Vista de hoja de cálculo</button><button class="adjunto" data-doc="caja-inicial">📊 Flujo de caja · Vista de hoja de cálculo</button><button class="adjunto" data-doc="plan">📄 Plan de 90 días · Vista PDF</button></div><p class="estado-demo">Entregables disponibles en la semana 2. La campaña y el pitch llegarán más adelante.</p><div class="alerta-ia"><div><b>Tu próxima junta: lunes, 8:00 a. m.</b>Un minuto para revisar logros, alertas y tres prioridades.</div></div></div></div><div class="caja" style="margin-top:16px"><h4>Lo que tu equipo hizo esta semana</h4><ul class="feed"><li><span class="chip-ia">✦ Finanzas → Mercadeo y ventas</span><b> Detectó pérdida en el pan tajado.</b><p>Con las fotos de facturas, calculó el costo y pidió dejar de promocionarlo.</p></li><li><span class="chip-ia">✦ Mercadeo y ventas → Gerente</span><b> Ajustó el borrador de campaña.</b><p>Retiró el pan tajado y propuso desayunos con mejor margen. Marta revisa antes de publicar.</p></li><li><span class="chip-ia">✦ Gerente → Marta</span><b> Consolidó las decisiones.</b><p>Actualizó el plan y dejó tres tareas para la junta. Marta no tuvo que coordinar a los agentes.</p></li></ul></div></div></div></div></section>
+<section id="panel" class="fondo-suave"><div class="contenedor"><div class="titulo-sec"><span class="sobre">Lo que ve la Cámara</span><h2>Consola de asesores CCB</h2><p>La IA organiza la cartera y detecta prioridades. El asesor recibe el contexto para intervenir a tiempo. Todos los datos son ilustrativos.</p></div><div class="consola"><div class="consola-top"><span class="marca"><span class="sello">IA</span><span>CCB Escala IA · Consola<small>Acompañamiento empresarial · Semana 6 del piloto</small></span></span><span class="usuario">Asesor de crecimiento <span class="avatar">AC</span></span></div><div class="consola-cuerpo"><div class="lateral" role="tablist" aria-label="Vistas de la consola" aria-orientation="vertical"><button id="tab-cartera" role="tab" aria-selected="true" aria-controls="v-cartera" tabindex="0" data-vista="v-cartera" class="activo">📊 Cartera</button><button id="tab-alertas" role="tab" aria-selected="false" aria-controls="v-alertas" tabindex="-1" data-vista="v-alertas" class="">🔮 Alertas tempranas IA</button><button id="tab-casos" role="tab" aria-selected="false" aria-controls="v-casos" tabindex="-1" data-vista="v-casos" class="">🙋 Casos escalados</button><button id="tab-cuellos" role="tab" aria-selected="false" aria-controls="v-cuellos" tabindex="-1" data-vista="v-cuellos" class="">🧩 Cuellos de botella</button><button id="tab-calidad" role="tab" aria-selected="false" aria-controls="v-calidad" tabindex="-1" data-vista="v-calidad" class="">🛡️ Calidad y límites</button></div><div><div class="vista activa" id="v-cartera" role="tabpanel" aria-labelledby="tab-cartera"><h3>Cartera de emprendimientos</h3><p class="sub">400 negocios · Alimentos, comercio y servicios · Corte ilustrativo de semana 6.</p><div class="kpis"><div class="kpi"><span>En acompañamiento</span><b>400</b><small>3 sectores</small></div><div class="kpi"><span>Con plan activo</span><b>76 %</b><small>304 negocios</small></div><div class="kpi"><span>Tareas cumplidas</span><b>54 %</b><small>Del total vencido</small></div><div class="kpi"><span>Subieron de etapa</span><b>12 %</b><small>48 negocios · Meta final 20 %</small></div></div><div class="rejilla-2"><div class="caja"><h4>Distribución por etapa</h4><div class="barra-fila"><span>Idea</span><div class="barra"><i style="width:22.9%"></i></div><b>32</b></div><div class="barra-fila"><span>Validación</span><div class="barra"><i style="width:40.0%"></i></div><b>56</b></div><div class="barra-fila"><span>Formalización</span><div class="barra"><i style="width:51.4%"></i></div><b>72</b></div><div class="barra-fila"><span>Primeras ventas</span><div class="barra"><i style="width:100.0%"></i></div><b>140</b></div><div class="barra-fila"><span>Crecimiento</span><div class="barra"><i style="width:45.7%"></i></div><b>64</b></div><div class="barra-fila"><span>Escalamiento</span><div class="barra"><i style="width:20.0%"></i></div><b>28</b></div><div class="barra-fila"><span>Empresa consolidada</span><div class="barra"><i style="width:5.7%"></i></div><b>8</b></div></div><div class="caja"><h4>Mi cartera · Muestra</h4><p><b>Marta · Panadería · Kennedy</b><br><span class="estado revision">Primeras ventas</span></p><p><b>Diego · Comercio · Suba</b><br><span class="estado aprobado">Crecimiento</span></p><p><b>Lina · Servicios · Engativá</b><br><span class="estado generando">Validación</span></p><div class="alerta-ia">✦ 18 negocios requieren intervención esta semana.</div></div></div></div>
+<div class="vista" id="v-alertas" role="tabpanel" aria-labelledby="tab-alertas" hidden><h3>Alertas tempranas IA</h3><p class="sub">Priorización ilustrativa. Las proyecciones son escenarios sujetos a validación humana.</p><div class="casos"><article class="caso"><div><b>1. Marta · Riesgo de caja negativa en enero</b><p>Señales: reserva insuficiente para prima y caída estacional de ventas.</p><div class="resumen-ia">✦ Acción sugerida: revisar el escenario, anticipar cobros y conversar con un asesor CCB sobre crédito. Orientación general financiera.</div><button class="mini-btn primario" data-accion="alerta">Asignar revisión a asesor</button></div><span class="prioridad alta">Alta · 48 h</span></article><article class="caso"><div><b>2. Diego · Dependencia de un solo cliente</b><p>El 62 % de ingresos proviene de un comprador.</p><div class="resumen-ia">✦ Acción sugerida: Mercados prepara una lista de prospectos; asesor revisa diversificación.</div></div><span class="prioridad alta">Alta · 72 h</span></article><article class="caso"><div><b>3. Lina · Plan sin avances por 10 días</b><p>Dos tareas vencidas y menor participación.</p><div class="resumen-ia">✦ Acción sugerida: Gerente propone reducir la carga y ofrecer una llamada.</div></div><span class="prioridad media">Media · 5 días</span></article></div><p class="notificacion" id="respuesta-alerta" role="status"></p></div>
+<div class="vista" id="v-casos" role="tabpanel" aria-labelledby="tab-casos" hidden><h3>Casos escalados</h3><p class="sub">El asesor recibe un resumen útil; Marta no necesita volver a contar su historia.</p><div class="caja"><h4>Marta · Panadería en Kennedy <span class="estado revision" id="estado-caso">Cita propuesta · Semana 7</span></h4><div class="resumen-ia"><b>✦ Resumen IA para el asesor</b><p>Etapa: Primeras ventas. Meta: Crecimiento en 90 días. Caja ordenada, costos revisados y campaña de desayunos preparada. Riesgo: proyección de caja negativa en enero.</p><p>Acciones previas: ajustar el producto con pérdida, proyectar cobros y reservar recursos. Solicitud: revisar alternativas de crédito con un profesional financiero, sin promesa de aprobación.</p><p>Objetivo de la reunión de 30 minutos: validar cifras, comparar escenarios y acordar tres próximos pasos. Fuentes del caso: facturas y registro de ventas aportados por Marta (simulados).</p></div><div class="botones-caso" style="margin-top:14px"><button class="mini-btn" data-doc="caja">Ver flujo de caja</button><button class="mini-btn primario" data-accion="caso">Simular reunión atendida</button></div><p class="notificacion" id="respuesta-caso" role="status"></p></div></div>
+<div class="vista" id="v-cuellos" role="tabpanel" aria-labelledby="tab-cuellos" hidden><h3>Cuellos de botella por sector</h3><p class="sub">Proporción de negocios con la dificultad indicada. Un negocio puede tener más de una.</p><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Sector / muestra</th><th>Barrera detectada</th><th>Incidencia</th><th>Acción sugerida</th></tr></thead><tbody><tr><td>Alimentos · 160</td><td>No conoce costo completo</td><td>58 %</td><td>Clínica de costos y flujo de caja</td></tr><tr><td>Comercio · 140</td><td>Depende de un solo canal</td><td>46 %</td><td>Ruta comercial y venta digital</td></tr><tr><td>Servicios · 100</td><td>No convierte propuestas en ventas</td><td>41 %</td><td>Guiones y acompañamiento comercial</td></tr></tbody></table></div><div class="alerta-ia"><span>✦</span><div><b>Lectura de la IA</b>El salto de Primeras ventas a Crecimiento concentra la mayor cartera. Priorizar costos y ventas recurrentes antes de ampliar la oferta.</div></div><p class="nota-base">Analítica agregada ilustrativa. Los porcentajes no representan un diagnóstico real de Bogotá-Región.</p></div>
+<div class="vista" id="v-calidad" role="tabpanel" aria-labelledby="tab-calidad" hidden><h3>Calidad y límites de los agentes</h3><p class="sub">Controles propuestos para el piloto. La simulación no demuestra su implementación.</p><div class="rejilla-2"><div class="caja"><h4>Supervisión y trazabilidad</h4><ul class="criterios"><li>Identificar el agente, los datos usados y la fecha de cada entrega.</li><li>Verificar cálculos y evidencias; revisar una muestra semanal con asesores.</li><li>Mostrar incertidumbre y pedir datos faltantes antes de recomendar.</li><li>Registrar remisiones, tiempos de atención y cierre de casos.</li></ul></div><div class="caja"><h4>Límites que el empresario entiende</h4><ul class="criterios"><li>Legal, tributario y financiero: <b>orientación general</b> y remisión a profesionales.</li><li>No aprobar créditos ni garantizar ventas o resultados.</li><li>No publicar campañas ni hacer trámites sin la decisión del empresario.</li><li>Compartir el perfil con autorización y acceso limitado; permitir corregir datos.</li></ul></div></div><div class="alerta-ia">✦ Ante información insuficiente, riesgo o desacuerdo entre agentes, el Gerente solicita revisión humana.</div></div>
+</div></div></div></div></section>
+<section id="arquitectura"><div class="contenedor"><div class="titulo-sec"><span class="sobre">Cómo funciona</span><h2>Un equipo coordinado que recuerda el negocio</h2><p>Arquitectura conceptual. El perfil acompaña al empresario desde Aprende IA hasta Escala IA; las conexiones con la CCB deben validarse.</p></div><div class="capas"><div class="capa canal"><h3>Canales<small>Conversación y seguimiento</small></h3><div class="items"><span>WhatsApp</span><span>Tablero web del emprendedor</span><span>Consola de asesores</span></div></div><div class="capa ia"><h3>Capa multiagente IA<small>✦ El equipo que trabaja con él</small></h3><div class="items"><span>Gerente orquestador + 8 especialistas</span><span>Memoria del negocio</span><span>Herramientas para cálculos y documentos</span><span>Modelos predictivos de riesgo</span><span>Fuentes verificadas</span><span>Supervisión humana</span></div></div><div class="capa base"><h3>Perfil del empresario<small>Base compartida con Aprende IA</small></h3><div class="items"><span>Sector y etapa</span><span>Aprendizajes y evidencias</span><span>Metas y decisiones</span><span>Consentimiento y permisos</span><span>Historial de entregables</span></div></div><div class="capa"><h3>Sistemas CCB<small>Integraciones por validar</small></h3><div class="items"><span>CRM y agenda de asesores</span><span>Programas y convocatorias</span><span>Servicios de formalización</span><span>Aliados de financiación</span><span>CCB Conecta IA · Propuesta 03</span></div></div></div></div></section>
+<section id="piloto" class="fondo-celeste"><div class="contenedor"><div class="titulo-sec"><span class="sobre">Piloto de 90 días</span><h2>Medir el avance del negocio, no solo el uso del chat</h2><p>300 a 500 emprendimientos de 2 o 3 sectores. Metas propuestas para acordar con la Cámara; no son resultados observados.</p></div><div class="metas"><div class="meta"><b>300–500</b><span>emprendimientos · 2 o 3 sectores</span></div><div class="meta"><b>≥70 %</b><span>con plan activo</span></div><div class="meta"><b>≥50 %</b><span>de tareas cumplidas</span></div><div class="meta"><b>≥20 %</b><span>suben al menos una etapa</span></div><div class="meta"><b>≥90 %</b><span>de casos escalados atendidos a tiempo</span></div><div class="meta"><b>NPS ≥50</b><span>al cierre del piloto</span></div></div><div class="linea-tiempo"><div class="hito"><i>1</i><b>Días 1–7</b><span>Diagnóstico, línea base y plan</span></div><div class="hito"><i>2</i><b>Días 8–30</b><span>Primeros entregables y juntas</span></div><div class="hito"><i>3</i><b>Días 31–75</b><span>Seguimiento, alertas y asesores</span></div><div class="hito"><i>4</i><b>Días 76–90</b><span>Verificar metas y decidir continuidad</span></div></div><p class="nota-base">Medición propuesta: plan activo = aprobado y actualizado en los últimos 7 días; tareas cumplidas sobre tareas vencidas; cambio de etapa con evidencias; atención a tiempo según plazo acordado por riesgo. NPS: promotores menos detractores entre quienes responden la encuesta final.</p></div></section>
+</main><footer><div class="contenedor"><div><b>CCB Escala IA</b> · Segunda de tres propuestas.<br>Aprende IA → Escala IA → Conecta IA</div><div style="max-width:640px">Prototipo conceptual. Propuesta para la Cámara de Comercio de Bogotá. No es un servicio oficial de la CCB; los datos, nombres y cifras son ilustrativos.</div></div></footer><dialog id="documento" aria-labelledby="doc-titulo"><div class="dialog-head"><h3 id="doc-titulo"></h3><button class="cerrar" aria-label="Cerrar vista previa">×</button></div><span class="chip-ia">✦ Entregable ilustrativo · Vista previa</span><div class="documento" id="doc-contenido"></div><p class="estado-demo">Documento simulado para la presentación. No es un archivo emitido por la CCB.</p></dialog><script>
+'use strict';
+const $=s=>document.querySelector(s);
+const AGENTES={gerente:['Gerente de Crecimiento','#7B3FE4'],finanzas:['Finanzas y financiación','#12634F'],ventas:['Mercadeo y ventas','#A12B53'],legal:['Legal y propiedad intelectual','#71500A'],mercados:['Mercados e internacionalización','#205BA2'],formal:['Formalización y trámites','#246B70']};
+const DOCS={
+'caja-inicial':['Flujo de caja · Semana 2','<p>Registro semanal ilustrativo en pesos colombianos, preparado con las cifras y facturas de Marta.</p><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Concepto</th><th>Valor</th></tr></thead><tbody><tr><td>Saldo al inicio</td><td>$1.000.000</td></tr><tr><td>Cobros de la semana</td><td>$3.000.000</td></tr><tr><td>Pagos de la semana</td><td>$2.700.000</td></tr><tr><td><b>Saldo al cierre</b></td><td><b>$1.300.000</b></td></tr></tbody></table></div><p>Próximo paso: confirmar facturas, registrar gastos pendientes y proyectar las semanas siguientes. Orientación general financiera; validar con un profesional.</p>'],
+plan:['Plan de crecimiento · 90 días','<b>Meta: pasar de Primeras ventas a Crecimiento.</b><p>1. Ordenar la caja: registro diario de ingresos y gastos desde la semana 1.</p><p>2. Vender 20 % más: comparar las ventas del día 90 con la línea base mensual de $12.000.000.</p><p>3. Conseguir un cliente institucional: confirmar al menos un pedido pagado.</p><p>Verificación de etapa: ventas crecientes durante tres meses consecutivos y al menos un empleado. El equipo de Marta tiene tres empleados en este caso.</p>'],
+costos:['Hoja de costos · Pan tajado','<p>Valores ilustrativos por unidad, en pesos colombianos. Las cifras extraídas de facturas requieren revisión de Marta.</p><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Concepto</th><th>Valor</th></tr></thead><tbody><tr><td>Ingredientes</td><td>$3.200</td></tr><tr><td>Mano de obra</td><td>$1.100</td></tr><tr><td>Energía y empaque</td><td>$900</td></tr><tr><td><b>Costo total</b></td><td><b>$5.200</b></td></tr><tr><td>Precio de venta</td><td>$4.800</td></tr><tr><td><b>Resultado por unidad</b></td><td><b>−$400</b></td></tr></tbody></table></div><p>Finanzas pidió a Ventas retirar el producto del borrador promocional mientras Marta revisa costos y precio.</p><p>Orientación general financiera. Validar con un profesional.</p>'],
+caja:['Flujo de caja · Escenario de enero','<p>Escenario ilustrativo en pesos colombianos; no es una predicción garantizada.</p><div class="tabla-scroll"><table class="tabla"><thead><tr><th>Concepto</th><th>Valor</th></tr></thead><tbody><tr><td>Saldo de inicio proyectado</td><td>$1.500.000</td></tr><tr><td>Cobros previstos en enero</td><td>$9.000.000</td></tr><tr><td>Pagos previstos en enero</td><td>$12.000.000</td></tr><tr><td><b>Saldo de cierre proyectado</b></td><td><b>−$1.500.000</b></td></tr></tbody></table></div><p>Supuestos: la salida por prima reduce la caja disponible antes de enero; la temporada baja reduce las ventas. Revisar fechas y montos con el contador.</p><p>Acciones propuestas: anticipar cobros institucionales, revisar pagos y consultar alternativas de crédito con un asesor CCB y un profesional financiero. Orientación general; no garantiza financiación.</p>'],
+campana:['Campaña · Desayunos para oficinas','<div class="pieza"><small>PANADERÍA DE MARTA · KENNEDY</small><strong>La reunión empieza con pan recién hecho.</strong><p>Desayunos para tu equipo, preparados en el barrio. Escríbenos y armamos tu pedido.</p><b>Reserva tu desayuno ☀️</b></div><p><b>Texto listo para WhatsApp:</b> Hola, somos la panadería de Marta en Kennedy. ¿Les gustaría probar nuestros desayunos para la próxima reunión del equipo? Podemos preparar una propuesta según la cantidad de personas.</p><p><b>Guion de llamada:</b> saludar → preguntar por reuniones y número de personas → ofrecer muestra → acordar cotización.</p><p>Marta revisa precios, disponibilidad y destinatarios antes de publicar o enviar. Sin pan tajado hasta corregir el margen.</p>'],
+marca:['Marca · Preparación para asesoría','<b>Orientación general legal; no sustituye asesoría profesional.</b><p>Organizar el nombre de la marca, los productos, el material gráfico y los usos actuales.</p><p>Preguntar al profesional por la búsqueda de antecedentes, la clasificación aplicable, costos, requisitos y ruta de registro vigentes.</p><p>Remisión propuesta a asesoría especializada. El agente no asegura disponibilidad ni concede registros.</p>'],
+pitch:['Pitch comercial · Panadería de Marta','<b>Panadería de barrio, aliada de los equipos de trabajo.</b><p>Somos una panadería de Kennedy que prepara desayunos para oficinas cercanas. Ofrecemos una propuesta ajustada al tamaño del equipo y a la frecuencia de sus reuniones.</p><p>Buscamos un primer acuerdo de suministro con una cafetería corporativa. Proponemos empezar con un pedido de prueba y medir puntualidad, calidad y satisfacción.</p><p>Antes de enviar: Marta confirma capacidad, precios y condiciones. Oportunidades de Conecta IA simuladas, por validar.</p>'],
+graduacion:['Constancia de avance · Día 90','<div class="tarjeta-cert"><b>RUTA PROPUESTA · CRECIMIENTO</b><p>Marta · Panadería en Kennedy</p><small>Constancia ilustrativa, sin validez oficial</small></div><p>Evidencias simuladas: línea base $12 millones; mes 1 $12,6 millones; mes 2 $13,5 millones; mes 3 $14,4 millones. Tres meses consecutivos de crecimiento, 20 % sobre la base y tres empleados.</p><p>Un cliente institucional con pedido pagado. Criterios de etapa cumplidos en el caso ilustrativo; validación humana propuesta antes de certificar.</p>']
+};
+const MOMENTOS=[
+{d:'Día 1',t:'Me conocen y ubican mi negocio',r:'El aprendizaje se convierte en un plan de crecimiento. Marta valida los datos que vienen de Aprende IA.',m:[
+{a:'gerente',x:'¡Hola, Marta! Soy tu Gerente de Crecimiento de IA. Vienes de Aprende IA: ya trabajaste precios y ventas. ¿Usamos ese perfil para construir tu plan?',op:['Sí, usar mi perfil','Prefiero revisarlo']},
+{y:1,audio:'0:18',tr:'Sí. Tengo la panadería en Kennedy y tres empleados. Vendemos cada semana, pero todavía se me enreda la caja.'},
+{a:'gerente',x:'Tu punto de partida es <b>Primeras ventas</b>. Tenemos ventas recurrentes y costos iniciales; falta afinar el margen de todos los productos.<br>🔴 Finanzas · 🟡 Ventas · 🟢 Formalización.<br><b>Meta: pasar a Crecimiento en 90 días.</b>'},
+{a:'formal',x:'Matrícula y RUT figuran al día en este caso ilustrativo. Conservaremos las evidencias. Cualquier duda tributaria recibe orientación general y remisión a un profesional.'}
+],ia:[['🧠','Recupera memoria con autorización','Trae el perfil de Aprende IA y pide a Marta confirmar los datos.'],['🎙️','Diagnostica por chat','Interpreta audios, fotos y cifras; registra sector, equipo y situación del negocio.'],['🚦','Establece la línea base','Ubica Primeras ventas, identifica el riesgo de caja y propone una meta verificable.']]},
+{d:'Semana 1',t:'Tengo un plan y una junta semanal',r:'Cada lunes llega un informe de un minuto: el equipo rinde cuentas y Marta decide.',m:[
+{a:'gerente',junta:1,x:'📅 <b>Junta semanal · Lunes · Lectura de 1 minuto</b><br><b>Logro:</b> diagnóstico y meta acordados.<br><b>Reporte de los 9 agentes:</b><br>Finanzas: organizar caja.<br>Ventas: meta de +20 %.<br>Formalización: al día.<br>Legal: marca por revisar.<br>Talento: roles por definir.<br>Tecnología: registro de ventas.<br>Mercados: buscar cliente institucional.<br>Sostenibilidad: medir desperdicio.<br>Gerencia: coordinar y verificar.<br><b>Alerta:</b> caja sin proyección.<br><b>Tres tareas:</b> 1. Registrar caja. 2. Enviar facturas. 3. Listar cinco oficinas cercanas.',op:['Aprobar plan','Ajustar prioridades','Pedir ayuda']},
+{a:'gerente',x:'Aquí está tu plan de 90 días: ordenar la caja, vender <b>20 % más</b> y conseguir <b>un cliente institucional</b>. Cada meta tiene responsable, plazo y evidencia.',doc:'plan'}
+],ia:[['🧭','Orquesta a los nueve agentes','Consolida sus reportes, resuelve dependencias y devuelve tres prioridades.'],['📄','Produce el plan','Transforma el diagnóstico en tareas con responsables, fechas y evidencia.'],['✅','Mantiene a Marta al mando','Permite aprobar, ajustar o pedir ayuda antes de avanzar.']]},
+{d:'Semana 2',t:'Los agentes colaboran sin que Marta coordine',r:'Finanzas descubre la pérdida; Ventas cambia la propuesta antes de promocionar el producto.',m:[
+{y:1,foto:1,x:'Les mando las fotos de las facturas de harina, empaques y energía.'},
+{a:'finanzas',x:'Armé la hoja de costos y el flujo de caja. Revisa conmigo las cifras extraídas de las fotos. El pan tajado cuesta <b>$5.200</b> y se vende a <b>$4.800</b>: pierde <b>$400 por unidad</b>.',doc:'costos'},
+{a:'finanzas',x:'Ya le pedí a Mercadeo y ventas que deje de promocionarlo mientras revisamos el margen. Esta es orientación general financiera; validemos las decisiones con un profesional.',doc:'caja-inicial'},
+{a:'ventas',x:'Recibido. Retiré el pan tajado del borrador de campaña. Prepararé una propuesta de desayunos con mejor margen para que Marta la revise.'},
+{a:'gerente',x:'Tu equipo ya coordinó el ajuste. Solo necesitamos que confirmes los costos.',op:['Confirmar cifras','Revisar con asesor']}
+],ia:[['📷','Lee las facturas','Extrae conceptos y valores de las fotos y solicita validar lo que no sea claro.'],['🧮','Calcula y entrega','Genera costos y flujo de caja; encuentra un margen negativo de $400 por unidad.'],['🔗','Finanzas avisa a Ventas','Comparte el hallazgo con el contexto del negocio, sin que Marta haga de intermediaria.'],['📣','Ventas ajusta la campaña','Excluye el producto del borrador; la publicación sigue bajo decisión de Marta.']]},
+{d:'Semana 4',t:'Me entregan la campaña lista',r:'Del consejo al trabajo hecho: piezas, texto de WhatsApp y un guion para hablar con oficinas cercanas.',m:[
+{a:'ventas',x:'Marta, preparé la campaña <b>«La reunión empieza con pan recién hecho»</b> para oficinas cercanas. Incluye una pieza, un mensaje y un guion de llamada.',doc:'campana'},
+{a:'finanzas',x:'Revisé los costos de la propuesta. Antes de fijar el precio final, confirma cantidades, domicilios y margen con tu contador. Orientación general financiera.'},
+{a:'gerente',x:'La meta es conseguir tu primer cliente institucional. Empieza por cinco oficinas y registra quién responde. ¿Cómo seguimos?',op:['Aprobar borrador','Ajustar el mensaje','Pedir ayuda']}
+],ia:[['✍️','Genera piezas y guiones','Adapta la campaña al barrio, producto y capacidad de la panadería.'],['🔗','Cruza ventas con costos','Recuerda la alerta del pan tajado y coordina la revisión del margen.'],['🎯','Vincula la campaña con una meta','Mide contactos, propuestas y pedidos pagados, no solo publicaciones.']]},
+{d:'Semana 6',t:'Me cuidan antes de que falte la caja',r:'El equipo anticipa un escenario de enero y propone un plan antes de que llegue el problema.',m:[
+{a:'finanzas',x:'⚠️ <b>Alerta temprana:</b> con la caja después de la prima y una temporada baja, enero podría cerrar en <b>−$1.500.000</b>. Es una proyección, no una certeza. Revisemos los supuestos.',doc:'caja'},
+{a:'gerente',x:'Plan propuesto: anticipar cobros, revisar fechas de pago y reservar caja. Sugiero hablar con un asesor CCB sobre alternativas de crédito. Es orientación general financiera; un profesional debe evaluar las opciones.'},
+{a:'gerente',x:'Puedo preparar el resumen para una reunión de 30 minutos, con tu autorización.',op:['Solicitar asesor','Revisar proyección']}
+],ia:[['🔮','Anticipa riesgo de liquidez','Combina el registro de caja con supuestos de prima y estacionalidad.'],['🧾','Explica el escenario','Muestra ingresos, egresos y saldo proyectado; evita presentar una predicción como hecho.'],['🙋','Prepara el paso a una persona','Prioriza el caso y propone revisar financiación sin prometer un crédito.']]},
+{d:'Semana 7',t:'Un asesor humano llega con el contexto',r:'La reunión de 30 minutos empieza en el problema, no en volver a contar toda la historia.',m:[
+{a:'gerente',x:'Con tu autorización, el asesor recibe el resumen: etapa, meta, costos, campaña, alerta de enero y acciones ya intentadas.'},
+{y:1,x:'Sí, autorizo compartir ese resumen para la reunión.'},
+{a:'gerente',x:'📅 <b>Reunión ilustrativa · 30 minutos</b><br>1. Validar caja y supuestos.<br>2. Revisar alternativas de financiación con el profesional.<br>3. Acordar próximos pasos.<br>El resumen ya está preparado para el asesor.',doc:'caja'},
+{a:'gerente',x:'Después de la reunión registraré los acuerdos en tu plan. El asesor evalúa; tú decides. No hay solicitud ni aprobación real de crédito en este prototipo.'}
+],ia:[['🗂️','Resume el caso','Entrega antecedentes, evidencias, riesgo y decisiones pendientes.'],['🤝','Acompaña la atención humana','Deja la evaluación financiera en manos del profesional y evita repetir preguntas.'],['🧭','Mantiene la continuidad','Incorpora los acuerdos de la reunión al plan y al seguimiento semanal.']]},
+{d:'Semana 9',t:'Protejo mi marca con apoyo profesional',r:'La IA ayuda a preparar el caso y reconoce cuándo debe intervenir un especialista.',m:[
+{y:1,x:'La campaña está funcionando. ¿Cómo protejo el nombre de mi panadería?'},
+{a:'legal',x:'Te doy <b>orientación general</b>: organizaremos el nombre, productos y usos actuales de tu marca para consultar a un profesional. No puedo confirmar su disponibilidad ni garantizar el registro.',doc:'marca'},
+{a:'legal',x:'El especialista debe verificar antecedentes, requisitos y costos vigentes. Dejé una lista de preguntas para esa asesoría.',op:['Preparar remisión','Ver lista de preguntas']},
+{a:'gerente',x:'Agregué la revisión de marca a tu plan, sin perder de vista las metas de ventas y caja.'}
+],ia:[['⚖️','Reconoce su límite legal','Da orientación general y evita emitir un concepto o asegurar el registro.'],['📋','Prepara la consulta','Organiza información y preguntas que el profesional necesita.'],['🔗','Coordina con Gerencia','Integra la remisión con las demás prioridades del negocio.']]},
+{d:'Día 90',t:'Subo de nivel y se abre el siguiente mercado',r:'La graduación se apoya en evidencias: crecimiento sostenido y equipo de trabajo.',m:[
+{a:'gerente',x:'🎉 <b>¡Marta, pasaste a Crecimiento!</b><br>Ventas: base de $12 millones → $12,6 → $13,5 → $14,4 millones.<br>✅ Tres meses consecutivos de crecimiento.<br>✅ Tres empleados.<br>✅ Ventas +20 % y un cliente institucional con pedido pagado.<br>Evidencias simuladas para esta presentación.',doc:'graduacion'},
+{a:'mercados',x:'<b>Hay cafeterías corporativas buscando proveedores de panadería en CCB Conecta IA.</b> Es una oportunidad ilustrativa de la tercera propuesta. Preparé tu pitch para explorar ese siguiente paso.',doc:'pitch'},
+{a:'gerente',x:'La siguiente etapa es Escalamiento: un nuevo canal, mercado, punto o financiación. Tu avance también permite explorar programas CCB y alternativas de financiación, según requisitos por validar.',op:['Preparar siguiente etapa','Revisar mis evidencias']}
+],ia:[['🏅','Verifica el paso de etapa','Comprueba las metas con ventas y equipo; propone validación humana de la constancia.'],['📈','Demuestra el resultado','Compara la línea base con tres meses de ventas y el primer pedido institucional.'],['🌎','Conecta con oportunidades','Activa a Mercados para preparar el pitch y el posible paso a Conecta IA.']]}
+];
+let actual=0,timers=[],reproduciendo=false;
+const mensajes=$('#mensajes'),eventos=$('#eventos');
+function limpiar(){timers.forEach(clearTimeout);timers=[];reproduciendo=false;$('#estado-chat').textContent='Equipo de IA · Simulación';}
+function abrirDoc(key){const doc=DOCS[key];if(!doc)return;$('#doc-titulo').textContent=doc[0];$('#doc-contenido').innerHTML=doc[1];$('#documento').showModal();}
+function burbuja(m){const e=document.createElement('div');e.className='msg '+(m.y?'yo':'bot')+(m.junta?' junta':'');let h='';if(!m.y){const a=AGENTES[m.a||'gerente'];h+=`<span class="etiqueta-agente" style="--agente:${a[1]}">${a[0]} · IA</span>`;}
+if(m.audio)h+=`<div class="audio"><span class="play" aria-hidden="true">▶</span><span class="onda"></span><small>${m.audio} · Simulado</small></div><span class="transcripcion">✦ Transcripción IA: «${m.tr}»</span>`;
+if(m.foto)h+='<div class="foto" style="width:100%;height:110px" aria-label="Representación de tres facturas">🧾 🧾 🧾</div>';
+h+=m.x||'';
+if(m.doc)h+=`<button class="adjunto" data-doc="${m.doc}">${['costos','caja','caja-inicial'].includes(m.doc)?'📊 Hoja de cálculo':'📄 PDF'} · ${DOCS[m.doc][0]}<br><small>Abrir vista previa</small></button>`;
+if(m.op)h+=`<div class="opciones">${m.op.map(o=>`<button type="button">${o}</button>`).join('')}</div>`;
+h+='<span class="hora">8:00</span>';e.innerHTML=h;
+e.querySelectorAll('.opciones button').forEach(b=>b.addEventListener('click',()=>elegir(b.textContent,e)));return e;}
+function evento(ev){const e=document.createElement('div');e.className='evento';e.innerHTML=`<span class="ico" aria-hidden="true">${ev[0]}</span><div><b>${ev[1]}</b><span>${ev[2]}</span></div>`;return e;}
+function respuesta(op){
+const respuestas={
+'Sí, usar mi perfil':'Autorización simulada registrada. Partimos del perfil de Aprende IA y confirmamos contigo los datos actuales.',
+'Prefiero revisarlo':'Perfil ilustrativo: panadería en Kennedy, tres empleados, ventas recurrentes y caja por ordenar. La revisión de estos datos sería el primer paso antes de compartirlos.',
+'Aprobar plan':'Plan aprobado en esta simulación. Tus tres tareas: registrar caja, enviar facturas y listar cinco oficinas cercanas.',
+'Ajustar prioridades':'Propuesta de ajuste: empezar por caja y costos esta semana; dejar los contactos comerciales para la siguiente junta.',
+'Pedir ayuda':'Preparé una solicitud ilustrativa para un asesor, con las tareas que necesitan apoyo. No se ha enviado información.',
+'Confirmar cifras':'Cifras confirmadas en la simulación. Mantendremos el pan tajado fuera de la promoción mientras revisas su margen con un profesional.',
+'Revisar con asesor':'El resumen de costos queda preparado para revisión profesional. Orientación general financiera; no se envía una solicitud real.',
+'Aprobar borrador':'Borrador aprobado en la simulación. Puedes usar la vista previa para revisar la pieza y el guion; no se publica ni envía la campaña.',
+'Ajustar el mensaje':'Versión más breve: «¿Reunión en la oficina? Preparamos el desayuno de tu equipo en Kennedy. Conversemos sobre tu próximo pedido».',
+'Solicitar asesor':'Solicitud simulada preparada. En la semana 7 verás la reunión de 30 minutos y el resumen que recibe el asesor.',
+'Revisar proyección':'El escenario parte de $1,5 millones disponibles + $9 millones de cobros − $12 millones de pagos = −$1,5 millones. Revisemos los supuestos con un profesional financiero.',
+'Preparar remisión':'Remisión ilustrativa preparada: nombre de marca, productos, usos actuales y preguntas. Un profesional verificará los requisitos del caso.',
+'Ver lista de preguntas':'La lista de preguntas está lista en el documento. Es orientación general para preparar tu consulta profesional.',
+'Preparar siguiente etapa':'Siguiente meta propuesta: validar un nuevo canal con una cafetería corporativa. Mercados aporta el pitch; tú revisas capacidad y condiciones.',
+'Revisar mis evidencias':'Tres meses de ventas crecientes, tres empleados y un pedido institucional pagado. La constancia contiene las cifras ilustrativas y requiere validación humana en una implementación real.'};return respuestas[op]||'Decisión registrada en esta simulación.';}
+function elegir(op,origen){
+// Si se responde durante una animación, completa el momento antes de añadir la decisión.
+if(reproduciendo)mostrar(actual,false);
+mensajes.querySelectorAll('.opciones button').forEach(b=>b.disabled=true);
+mensajes.append(burbuja({y:1,x:op}),burbuja({a:'gerente',x:respuesta(op)}));mensajes.scrollTop=mensajes.scrollHeight;
+if(op==='Ver lista de preguntas')abrirDoc('marca');if(op==='Revisar mis evidencias')abrirDoc('graduacion');
+}
+function mostrar(i,animar){limpiar();actual=i;const m=MOMENTOS[i];$('#titulo-momento').textContent=m.d+' · '+m.t;$('#resumen-momento').textContent=m.r;document.querySelectorAll('.dia').forEach((b,k)=>{b.classList.toggle('activo',i===k);b.setAttribute('aria-pressed',i===k?'true':'false');});mensajes.replaceChildren();eventos.replaceChildren();const fecha=document.createElement('div');fecha.className='fecha';fecha.textContent=m.d+' · Caso ilustrativo';mensajes.append(fecha);
+if(!animar||matchMedia('(prefers-reduced-motion: reduce)').matches){m.m.forEach(x=>mensajes.append(burbuja(x)));m.ia.forEach(ev=>eventos.append(evento(ev)));mensajes.scrollTop=0;return;}
+reproduciendo=true;let tiempo=150;let n=0;
+m.m.forEach((x,k)=>{if(!x.y){timers.push(setTimeout(()=>{const e=document.createElement('div');e.className='escribiendo';e.setAttribute('aria-label','El agente está escribiendo');e.innerHTML='<i></i><i></i><i></i>';mensajes.append(e);$('#estado-chat').textContent='escribiendo…';mensajes.scrollTop=mensajes.scrollHeight;},tiempo));tiempo+=650;}
+timers.push(setTimeout(()=>{mensajes.querySelector('.escribiendo')?.remove();$('#estado-chat').textContent='Equipo de IA · Simulación';mensajes.append(burbuja(x));mensajes.scrollTop=mensajes.scrollHeight;const target=Math.ceil((k+1)*m.ia.length/m.m.length);while(n<target)eventos.append(evento(m.ia[n++]));},tiempo));tiempo+=1000;});
+timers.push(setTimeout(()=>{reproduciendo=false;},tiempo));}
+MOMENTOS.forEach((m,i)=>{const b=document.createElement('button');b.className='dia';b.textContent=m.d;b.onclick=()=>mostrar(i,true);$('#momentos').append(b);});
+$('#reproducir').onclick=()=>mostrar(actual,true);$('#completo').onclick=()=>mostrar(actual,false);$('#siguiente').onclick=()=>mostrar((actual+1)%MOMENTOS.length,true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(b)abrirDoc(b.dataset.doc);});
+$('#documento .cerrar').onclick=()=>$('#documento').close();$('#documento').addEventListener('click',e=>{if(e.target===$('#documento')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+const tabs=[...document.querySelectorAll('[role="tab"]')];function activarTab(b){tabs.forEach(t=>{const activo=t===b;t.classList.toggle('activo',activo);t.setAttribute('aria-selected',String(activo));t.tabIndex=activo?0:-1;const p=document.getElementById(t.dataset.vista);p.classList.toggle('activa',activo);p.hidden=!activo;});}
+tabs.forEach((b,i)=>{b.onclick=()=>activarTab(b);b.onkeydown=e=>{let k;if(['ArrowRight','ArrowDown'].includes(e.key))k=(i+1)%tabs.length;else if(['ArrowLeft','ArrowUp'].includes(e.key))k=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')k=0;else if(e.key==='End')k=tabs.length-1;else return;e.preventDefault();activarTab(tabs[k]);tabs[k].focus();};});
+function actualizarTareas(){const tareas=[...document.querySelectorAll('.tarea input')],n=tareas.filter(x=>x.checked).length;$('#avance-tareas').textContent=`${n} de ${tareas.length} tareas marcadas · Simulación; evidencias por verificar`;$('#barra-tareas').style.width=(n/tareas.length*100)+'%';}
+document.querySelectorAll('.tarea input').forEach(x=>x.onchange=actualizarTareas);
+$('[data-accion="alerta"]').onclick=function(){this.disabled=true;this.textContent='Revisión asignada';$('#respuesta-alerta').textContent='Simulación: caso asignado al asesor de crecimiento, con plazo de revisión de 48 horas.';};
+$('[data-accion="caso"]').onclick=function(){this.disabled=true;this.textContent='Reunión registrada';$('#estado-caso').textContent='Atendida · Simulación';$('#estado-caso').className='estado aprobado';$('#respuesta-caso').textContent='Acuerdos simulados: validar caja, revisar alternativas con un profesional y actualizar el plan de 90 días.';};
+const enlaces=[...document.querySelectorAll('.nav ul a')];const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enlaces.forEach(a=>a.classList.toggle('activo',a.getAttribute('href')==='#'+e.target.id));}),{rootMargin:'-35% 0px -55% 0px'});document.querySelectorAll('main section[id]').forEach(s=>obs.observe(s));
+actualizarTareas();mostrar(0,false);
+</script></body></html>
