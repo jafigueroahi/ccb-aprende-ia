@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CCB Aprende IA · Prototipo conceptual</title>
+<meta name="description" content="Prototipo conceptual de una escuela empresarial con IA generativa por WhatsApp, propuesta para la Cámara de Comercio de Bogotá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#DD0034; --rojo-osc:#B0002A; --rojo-claro:#FFE8EE;
+  --noche:#0B2D43; --azul:#2377A1; --azul-claro:#E3F2F9; --celeste:#F0FDFF;
+  --tinta:#212529; --gris:#626262; --gris-2:#8A8A8A; --linea:#E3E7EA; --fondo:#FFFFFF; --suave:#F6F8FA;
+  --chat-fondo:#EAE3D8; --chat-yo:#D9FDD3; --chat-bot:#FFFFFF; --chat-barra:#0B2D43;
+  --ia:#7B3FE4; --ia-claro:#F1EAFE;
+  --radio:18px; --sombra:0 18px 50px rgba(11,45,67,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Raleway,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.contenedor{width:min(1180px,100% - 32px);margin-inline:auto}
+
+/* Aviso */
+.aviso{background:var(--noche);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.aviso b{color:#FFD3DD}
+
+/* Navegación */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.nav .contenedor{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--noche);text-decoration:none;font-size:18px;white-space:nowrap}
+.marca .sello{width:34px;height:34px;border-radius:10px;background:var(--rojo);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.marca small{display:block;font-size:11px;font-weight:600;color:var(--gris);letter-spacing:.02em}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--noche)}
+.nav ul a:hover,.nav ul a.activo{background:var(--rojo-claro);color:var(--rojo)}
+@media (max-width:900px){.nav ul{display:none}}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--noche) 0%,#123f5c 55%,var(--azul) 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:var(--rojo);opacity:.9}
+.hero::before{content:"";position:absolute;right:120px;bottom:-160px;width:300px;height:300px;border-radius:50%;border:40px solid rgba(255,255,255,.08)}
+.hero .contenedor{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:72px 0 80px}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.etiqueta .punto{width:8px;height:8px;border-radius:50%;background:#FF5C82;box-shadow:0 0 0 4px rgba(255,92,130,.25)}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:18px 0 16px;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#FFB3C4}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:600px;opacity:.92;margin:0 0 28px}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.btn-rojo{background:var(--rojo);color:#fff}.btn-rojo:hover{background:var(--rojo-osc)}
+.btn-borde{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}.btn-borde:hover{background:rgba(255,255,255,.1)}
+.hero-cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cifra{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radio);padding:20px}
+.cifra b{display:block;font-size:34px;font-weight:800;line-height:1}
+.cifra span{font-size:14px;opacity:.85}
+@media (max-width:900px){.hero .contenedor{grid-template-columns:1fr;padding:48px 0 56px}.hero::after{width:260px;height:260px;right:-120px;top:-100px}}
+
+/* Secciones */
+section{padding:84px 0}
+.titulo-sec{max-width:760px;margin-bottom:40px}
+.sobre{color:var(--rojo);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.titulo-sec h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;margin:8px 0 12px;color:var(--noche);font-weight:800;letter-spacing:-.01em}
+.titulo-sec p{font-size:18px;color:var(--gris);margin:0}
+.fondo-celeste{background:var(--celeste)}
+.fondo-suave{background:var(--suave)}
+
+/* Metáfora */
+.metafora{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:stretch}
+.meta-card{border-radius:var(--radio);padding:28px;border:1px solid var(--linea);background:#fff}
+.meta-card.hoy{background:#fff}
+.meta-card.manana{background:var(--noche);color:#fff;border:0;box-shadow:var(--sombra)}
+.meta-card h3{margin:0 0 8px;font-size:22px}
+.meta-card .ico{font-size:34px}
+.meta-card ul{margin:12px 0 0;padding-left:18px}
+.flecha{display:grid;place-items:center;font-size:40px;color:var(--rojo);font-weight:800}
+@media (max-width:800px){.metafora{grid-template-columns:1fr}.flecha{transform:rotate(90deg)}}
+
+/* Pilares */
+.pilares{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pilar{background:#fff;border-radius:var(--radio);padding:22px;border:1px solid var(--linea);position:relative;overflow:hidden}
+.pilar .num{font-size:13px;font-weight:800;color:var(--rojo)}
+.pilar h3{font-size:18px;margin:6px 0 8px;color:var(--noche)}
+.pilar p{font-size:14px;color:var(--gris);margin:0 0 12px}
+.chip-ia{display:inline-flex;gap:6px;align-items:flex-start;background:var(--ia-claro);color:var(--ia);font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:10px;line-height:1.35}
+@media (max-width:1050px){.pilares{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pilares{grid-template-columns:1fr}}
+
+/* Demo chat */
+.demo{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
+@media (max-width:950px){.demo{grid-template-columns:1fr;justify-items:center}}
+.dias{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dia{border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:14px;color:var(--noche);cursor:pointer}
+.dia.activo{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.telefono{width:360px;max-width:100%;height:720px;border-radius:46px;background:#111;padding:12px;box-shadow:var(--sombra);position:relative}
+.pantalla{width:100%;height:100%;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat-fondo)}
+.barra-estado{background:var(--chat-barra);color:#fff;font-size:12px;display:flex;justify-content:space-between;padding:10px 22px 0;font-weight:600}
+.cabecera-chat{background:var(--chat-barra);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px 12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.cabecera-chat b{font-size:15px;display:flex;align-items:center;gap:5px}
+.verif{width:15px;height:15px;border-radius:50%;background:#25D366;display:inline-grid;place-items:center;font-size:10px;color:#fff}
+.cabecera-chat small{display:block;font-size:12px;opacity:.8}
+.mensajes{flex:1;overflow-y:auto;padding:14px 10px 18px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(rgba(11,45,67,.05) 1px,transparent 1px);background-size:16px 16px;scroll-behavior:smooth}
+.fecha{align-self:center;background:#fff;color:var(--gris);font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;margin:4px 0 6px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg{max-width:84%;padding:7px 10px 18px;border-radius:10px;font-size:14px;line-height:1.38;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:entra .35s ease both;word-wrap:break-word}
+.msg .hora{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
+.msg.bot{background:var(--chat-bot);align-self:flex-start;border-top-left-radius:2px}
+.msg.yo{background:var(--chat-yo);align-self:flex-end;border-top-right-radius:2px}
+.msg.yo .hora::after{content:" ✓✓";color:#53BDEB}
+.msg .fuente{display:block;margin-top:6px;padding:6px 8px;background:var(--azul-claro);border-left:3px solid var(--azul);border-radius:6px;font-size:12px;color:var(--noche)}
+.msg .opciones{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.msg .opciones span{display:block;text-align:center;border-top:1px solid var(--linea);padding-top:6px;color:#027EB5;font-weight:600;font-size:13.5px}
+.audio{display:flex;align-items:center;gap:8px;min-width:210px}
+.audio .play{width:30px;height:30px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.msg.yo .audio .play{background:#00A884}
+.onda{flex:1;height:22px;background:repeating-linear-gradient(90deg,#8696A0 0 2px,transparent 2px 5px);mask:linear-gradient(90deg,#000 0 100%);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 8h100v4H0z M5 5h3v10H5z M15 2h3v16h-3z M30 6h3v8h-3z M45 1h3v18h-3z M60 4h3v12h-3z M75 7h3v6h-3z M88 3h3v14h-3z' fill='%23000'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;opacity:.8}
+.audio small{font-size:11px;color:#667781}
+.transcripcion{display:block;font-size:12px;color:var(--gris);font-style:italic;margin-top:5px}
+.foto{width:220px;height:140px;border-radius:8px;background:linear-gradient(160deg,#F7D9A8,#D9A066 60%,#A0652F);display:grid;place-items:center;font-size:44px;margin-bottom:4px}
+.tarjeta-cert{border:2px solid var(--rojo);border-radius:10px;padding:10px;text-align:center;background:linear-gradient(180deg,#fff, #FFF5F7)}
+.tarjeta-cert b{color:var(--rojo);display:block;font-size:13px}
+.escribiendo{align-self:flex-start;background:#fff;padding:10px 14px;border-radius:10px;display:flex;gap:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.escribiendo i{width:7px;height:7px;border-radius:50%;background:#90A4AE;animation:salta 1s infinite}
+.escribiendo i:nth-child(2){animation-delay:.15s}.escribiendo i:nth-child(3){animation-delay:.3s}
+.entrada{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#F0F2F5}
+.entrada div{flex:1;background:#fff;border-radius:20px;padding:9px 14px;color:var(--gris-2);font-size:14px}
+.entrada span{width:38px;height:38px;border-radius:50%;background:#00A884;display:grid;place-items:center;color:#fff}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes salta{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+
+.panel-ia{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:26px;box-shadow:var(--sombra);width:100%}
+.panel-ia h3{margin:0 0 4px;color:var(--noche);font-size:22px}
+.panel-ia .sub{color:var(--gris);margin:0 0 18px}
+.eventos-ia{display:flex;flex-direction:column;gap:10px;min-height:300px}
+.evento{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--ia-claro);border:1px solid #E1D3FC;animation:entra .4s ease both}
+.evento .ico{width:36px;height:36px;border-radius:10px;background:var(--ia);color:#fff;display:grid;place-items:center;font-size:17px;flex:none}
+.evento b{display:block;color:#3B1A80;font-size:14.5px}
+.evento span{font-size:13.5px;color:#4B3A6E}
+.controles{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn-claro{background:var(--suave);color:var(--noche);border:1px solid var(--linea)}
+.btn-claro:hover{background:var(--azul-claro)}
+.leyenda{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--gris);margin-top:16px}
+.leyenda i{width:12px;height:12px;border-radius:4px;background:var(--ia);display:inline-block}
+
+/* Panel CCB */
+.consola{background:#fff;border-radius:22px;box-shadow:var(--sombra);overflow:hidden;border:1px solid var(--linea)}
+.consola-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--noche);color:#fff;gap:12px;flex-wrap:wrap}
+.consola-top .marca{color:#fff;font-size:16px;white-space:normal;min-width:0}
+body{overflow-x:hidden}
+.consola-top .marca small{color:rgba(255,255,255,.7)}
+.usuario{display:flex;align-items:center;gap:10px;font-size:13px}
+.usuario .avatar{width:32px;height:32px;font-size:12px;background:var(--azul)}
+.consola-cuerpo{display:grid;grid-template-columns:220px 1fr;min-height:560px}
+.lateral{background:var(--suave);border-right:1px solid var(--linea);padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.lateral button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--noche)}
+.lateral button:hover{background:#fff}
+.lateral button.activo{background:#fff;color:var(--rojo);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.lateral .grupo{font-size:11px;font-weight:800;color:var(--gris-2);text-transform:uppercase;letter-spacing:.08em;padding:12px 12px 4px}
+.lateral .nuevo{margin-left:auto;font-size:10px;background:var(--ia);color:#fff;padding:2px 6px;border-radius:6px;font-weight:800}
+.vista{padding:24px;display:none}
+.vista.activa{display:block;animation:entra .3s ease both}
+.vista h3{margin:0 0 4px;color:var(--noche);font-size:22px}
+.vista .sub{color:var(--gris);margin:0 0 20px;font-size:14.5px}
+@media (max-width:860px){.consola-cuerpo{grid-template-columns:1fr}.lateral{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--linea)}.lateral .grupo{display:none}.lateral button{white-space:nowrap}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{border:1px solid var(--linea);border-radius:14px;padding:16px}
+.kpi span{font-size:13px;color:var(--gris);font-weight:600}
+.kpi b{display:block;font-size:28px;color:var(--noche);font-weight:800;margin:4px 0 2px}
+.kpi small{font-size:12.5px;font-weight:700;color:#0E8A5F}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.rejilla-2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:760px){.rejilla-2{grid-template-columns:1fr}}
+.caja{border:1px solid var(--linea);border-radius:14px;padding:18px}
+.caja h4{margin:0 0 12px;color:var(--noche);font-size:15.5px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.barra-fila{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:13.5px;margin:9px 0}
+.barra{height:10px;background:var(--suave);border-radius:999px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--azul);border-radius:999px;transform-origin:left;animation:crece 1s ease both}
+.barra.roja i{background:var(--rojo)}
+@keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.alerta-ia{display:flex;gap:10px;background:var(--ia-claro);border-radius:12px;padding:12px;margin-top:10px;font-size:13.5px;color:#3B1A80}
+.alerta-ia b{display:block}
+.tabla{width:100%;border-collapse:collapse;font-size:14px}
+.tabla th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris-2);padding:10px;border-bottom:1px solid var(--linea)}
+.tabla td{padding:12px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+.estado{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.estado.revision{background:#FFF4D6;color:#8A5B00}
+.estado.aprobado{background:#DDF6EA;color:#0E7A52}
+.estado.generando{background:var(--ia-claro);color:var(--ia)}
+.mini-btn{border:1px solid var(--linea);background:#fff;border-radius:8px;padding:5px 10px;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--noche)}
+.mini-btn.primario{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+.subida{border:2px dashed #C9D3DA;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:16px;background:var(--celeste)}
+.subida .ico{font-size:30px}
+.flujo{position:relative;background:var(--suave);border-radius:14px;padding:24px;overflow-x:auto}
+.flujo-fila{display:flex;align-items:center;gap:0;min-width:820px}
+.nodo{background:#fff;border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px;width:150px;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.04);flex:none}
+.nodo b{display:block;color:var(--noche);font-size:13.5px;margin-bottom:2px}
+.nodo span{color:var(--gris);font-size:12px}
+.nodo.ia{border-color:var(--ia);background:var(--ia-claro)}
+.nodo.ia b{color:var(--ia)}
+.nodo.rojo{border-color:var(--rojo)}
+.conector{flex:1;min-width:24px;height:2px;background:#B8C4CC;position:relative}
+.conector::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:#B8C4CC}
+.ramas{display:flex;gap:16px;margin-top:18px;min-width:820px;padding-left:330px}
+.casos{display:flex;flex-direction:column;gap:10px}
+.caso{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border:1px solid var(--linea);border-radius:14px;padding:14px}
+.caso .avatar{background:var(--azul)}
+.caso p{margin:2px 0 0;font-size:13.5px;color:var(--gris)}
+.prioridad{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px}
+.prioridad.alta{background:var(--rojo-claro);color:var(--rojo)}
+.prioridad.media{background:#FFF4D6;color:#8A5B00}
+.resumen-ia{background:var(--ia-claro);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13px;color:#3B1A80}
+.mapa{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mapa div{border-radius:8px;padding:10px 6px;font-size:11.5px;font-weight:700;color:#fff;text-align:center;line-height:1.2}
+.nota-base{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--gris);margin-top:18px;padding:12px 14px;background:var(--suave);border-radius:12px}
+
+/* Arquitectura */
+.capas{display:grid;gap:12px}
+.capa{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;border-radius:var(--radio);padding:20px 22px;background:#fff;border:1px solid var(--linea)}
+.capa h3{margin:0;font-size:17px;color:var(--noche)}
+.capa h3 small{display:block;font-size:12px;font-weight:700;margin-top:4px}
+.capa .items{display:flex;flex-wrap:wrap;gap:8px}
+.capa .items span{background:var(--suave);border:1px solid var(--linea);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--noche)}
+.capa.ia{background:linear-gradient(135deg,#F7F2FF,#fff);border-color:#D9C7FB}
+.capa.ia h3 small{color:var(--ia)}
+.capa.ia .items span{background:#fff;border-color:#D9C7FB;color:#3B1A80}
+.capa.base h3 small{color:#0E7A52}
+.capa.canal h3 small{color:var(--rojo)}
+@media (max-width:760px){.capa{grid-template-columns:1fr}}
+
+/* Piloto */
+.metas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.meta{background:#fff;border-radius:var(--radio);padding:24px;border-top:5px solid var(--rojo);box-shadow:0 6px 20px rgba(11,45,67,.06)}
+.meta b{font-size:38px;color:var(--noche);font-weight:800;display:block;line-height:1}
+.meta span{color:var(--gris);font-size:15px}
+@media (max-width:760px){.metas{grid-template-columns:1fr 1fr}}
+.linea-tiempo{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;position:relative}
+.linea-tiempo::before{content:"";position:absolute;top:15px;left:12%;right:12%;height:3px;background:var(--linea)}
+.hito{text-align:center;position:relative;padding:0 10px}
+.hito i{width:32px;height:32px;border-radius:50%;background:var(--rojo);display:grid;place-items:center;margin:0 auto 10px;color:#fff;font-style:normal;font-weight:800;font-size:14px;box-shadow:0 0 0 6px var(--celeste)}
+.hito b{display:block;color:var(--noche)}
+.hito span{font-size:14px;color:var(--gris)}
+@media (max-width:760px){.linea-tiempo{grid-template-columns:1fr 1fr;row-gap:24px}.linea-tiempo::before{display:none}}
+
+footer{background:var(--noche);color:rgba(255,255,255,.8);padding:40px 0;font-size:14px}
+footer .contenedor{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="aviso"><b>Prototipo conceptual.</b> Propuesta para la Cámara de Comercio de Bogotá. No es un servicio oficial de la CCB; los datos, nombres y cifras son ilustrativos.</div>
+
+<header class="nav">
+  <div class="contenedor">
+    <a class="marca" href="#inicio"><span class="sello">IA</span><span>CCB Aprende IA<small>Escuela empresarial por WhatsApp</small></span></a>
+    <ul>
+      <li><a href="#concepto">Concepto</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#panel">Panel CCB</a></li>
+      <li><a href="#arquitectura">Cómo funciona</a></li>
+      <li><a href="#piloto">Piloto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" style="padding:0">
+  <div class="contenedor">
+    <div>
+      <span class="etiqueta"><span class="punto"></span> IA generativa al servicio del empresario</span>
+      <h1>Un profesor de <em>inteligencia artificial</em> para cada empresario de Bogotá-Región</h1>
+      <p class="lead">Vive en su WhatsApp, conoce su negocio y le enseña en 5 minutos al día lo que necesita para vender más, formalizarse y crecer, con el respaldo de la Cámara de Comercio de Bogotá.</p>
+      <div class="botones">
+        <a class="btn btn-rojo" href="#experiencia">▶ Ver la experiencia</a>
+        <a class="btn btn-borde" href="#panel">Ver el panel de la CCB</a>
+      </div>
+    </div>
+    <div class="hero-cifras">
+      <div class="cifra"><b>24/7</b><span>Tutor con IA que responde por texto o audio</span></div>
+      <div class="cifra"><b>5 min</b><span>Microlecciones diarias, a la hora del empresario</span></div>
+      <div class="cifra"><b>1 a 1</b><span>Ruta distinta para cada negocio, generada por IA</span></div>
+      <div class="cifra"><b>0 apps</b><span>Todo sucede en WhatsApp, sin claves ni portales</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="concepto">
+  <div class="contenedor">
+    <div class="titulo-sec">
+      <span class="sobre">El concepto</span>
+      <h2>De una biblioteca que hay que visitar a un profesor que va a la casa</h2>
+      <p>La CCB ya tiene cursos, guías, eventos y servicios valiosos. La IA hace que lleguen a cada empresario en su lenguaje, con ejemplos de su negocio y en el momento justo.</p>
+    </div>
+    <div class="metafora">
+      <div class="meta-card hoy">
+        <div class="ico">📚</div>
+        <h3>Hoy: la biblioteca</h3>
+        <ul>
+          <li>El empresario tiene que buscar la oferta</li>
+          <li>Cursos largos e iguales para todos</li>
+          <li>Horarios y portales difíciles</li>
+          <li>Poca medición del impacto real</li>
+        </ul>
+      </div>
+      <div class="flecha">→</div>
+      <div class="meta-card manana">
+        <div class="ico">🤖</div>
+        <h3>Con CCB Aprende IA: el profesor</h3>
+        <ul>
+          <li>La IA lleva la oferta adecuada a cada empresario</li>
+          <li>Lecciones de 5 minutos adaptadas a su negocio</li>
+          <li>En WhatsApp, de día o de noche</li>
+          <li>Retos aplicados que miden resultados reales</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="titulo-sec" style="margin-top:64px">
+      <span class="sobre">Cinco pilares</span>
+      <h2>En cada pilar, la IA hace el trabajo</h2>
+    </div>
+    <div class="pilares">
+      <div class="pilar"><span class="num">01</span><h3>Aprendo en mi WhatsApp</h3><p>Sin descargar apps, sin claves y sin portales.</p><span class="chip-ia">✦ Conversa por texto o audio, de día o de noche</span></div>
+      <div class="pilar"><span class="num">02</span><h3>Aprendo sobre mi negocio</h3><p>Nada de cursos genéricos.</p><span class="chip-ia">✦ Adapta cada lección a su sector y usa sus propios números</span></div>
+      <div class="pilar"><span class="num">03</span><h3>Aprendo haciendo</h3><p>Cada lección termina en una acción real.</p><span class="chip-ia">✦ Evalúa fotos, audios y cifras en segundos</span></div>
+      <div class="pilar"><span class="num">04</span><h3>Aprendo a mi ritmo</h3><p>5 minutos diarios, a la hora que elija.</p><span class="chip-ia">✦ Predice el abandono y cambia el formato para recuperarlo</span></div>
+      <div class="pilar"><span class="num">05</span><h3>Aprendo y avanzo</h3><p>El aprendizaje abre puertas.</p><span class="chip-ia">✦ Recomienda oportunidades y lo pasa a CCB Escala IA</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" class="fondo-celeste">
+  <div class="contenedor">
+    <div class="titulo-sec">
+      <span class="sobre">La experiencia del empresario</span>
+      <h2>15 días con Marta, panadera en Kennedy</h2>
+      <p>Caso ilustrativo. Elija un día o pulse «Reproducir» para ver la conversación y, a la derecha, lo que hace la IA en cada momento.</p>
+    </div>
+    <div class="dias" id="dias"></div>
+    <div class="demo">
+      <div class="telefono" aria-label="Simulación de conversación en WhatsApp">
+        <div class="pantalla">
+          <div class="barra-estado"><span id="reloj">7:00</span><span>●●● 5G ▮</span></div>
+          <div class="cabecera-chat">
+            <span>‹</span>
+            <div class="avatar">IA</div>
+            <div><b>CCB Aprende IA <span class="verif">✓</span></b><small id="estado-chat">en línea</small></div>
+          </div>
+          <div class="mensajes" id="mensajes"></div>
+          <div class="entrada"><div>Mensaje</div><span>🎤</span></div>
+        </div>
+      </div>
+      <div class="panel-ia">
+        <h3 id="titulo-dia">Día 1 · Bienvenida y diagnóstico</h3>
+        <p class="sub" id="sub-dia">Lo que hace la IA en este momento</p>
+        <div class="eventos-ia" id="eventos"></div>
+        <div class="controles">
+          <button class="btn btn-rojo" id="reproducir">▶ Reproducir el día</button>
+          <button class="btn btn-claro" id="siguiente">Día siguiente →</button>
+        </div>
+        <div class="leyenda"><i></i> Acciones realizadas por la inteligencia artificial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="contenedor">
+    <div class="titulo-sec">
+      <span class="sobre">Lo que ve la Cámara</span>
+      <h2>Panel de gestión e inteligencia empresarial</h2>
+      <p>El equipo de la CCB administra los contenidos, supervisa la IA, atiende los casos que necesitan una persona y obtiene inteligencia en tiempo real sobre lo que necesitan los empresarios.</p>
+    </div>
+    <div class="consola">
+      <div class="consola-top">
+        <span class="marca"><span class="sello">IA</span><span>CCB Aprende IA · Consola<small>Vicepresidencia de Fortalecimiento Empresarial (ilustrativo)</small></span></span>
+        <span class="usuario">Coordinación de formación <span class="avatar">CF</span></span>
+      </div>
+      <div class="consola-cuerpo">
+        <nav class="lateral" id="lateral">
+          <span class="grupo">Inteligencia</span>
+          <button class="activo" data-vista="v-resumen">📊 Resumen</button>
+          <button data-vista="v-insights">🧠 Qué necesitan <span class="nuevo">IA</span></button>
+          <span class="grupo">Contenidos</span>
+          <button data-vista="v-fabrica">🏭 Fábrica de contenidos <span class="nuevo">IA</span></button>
+          <button data-vista="v-rutas">🧭 Diseñador de rutas</button>
+          <span class="grupo">Operación</span>
+          <button data-vista="v-atencion">🙋 Atención humana</button>
+          <button data-vista="v-calidad">🛡️ Calidad de la IA <span class="nuevo">IA</span></button>
+        </nav>
+
+        <div>
+          <!-- Resumen -->
+          <div class="vista activa" id="v-resumen">
+            <h3>Resumen del piloto · semana 6 de 12</h3>
+            <p class="sub">Cifras ilustrativas del prototipo.</p>
+            <div class="kpis">
+              <div class="kpi"><span>Empresarios inscritos</span><b>2.418</b><small>▲ 312 esta semana</small></div>
+              <div class="kpi"><span>Finalización de ruta</span><b>41 %</b><small>▲ meta 35 %</small></div>
+              <div class="kpi"><span>Retos aplicados</span><b>9.736</b><small>▲ 58 % de activos</small></div>
+              <div class="kpi"><span>Satisfacción</span><b>4,6/5</b><small>▲ 1.204 respuestas</small></div>
+            </div>
+            <div class="rejilla-2">
+              <div class="caja">
+                <h4>Avance por ruta</h4>
+                <div class="barra-fila"><span>Precios y caja</span><div class="barra"><i style="width:72%"></i></div><b>72 %</b></div>
+                <div class="barra-fila"><span>Vende por redes</span><div class="barra"><i style="width:64%"></i></div><b>64 %</b></div>
+                <div class="barra-fila"><span>Formalízate</span><div class="barra"><i style="width:55%"></i></div><b>55 %</b></div>
+                <div class="barra-fila"><span>IA en tu negocio</span><div class="barra"><i style="width:47%"></i></div><b>47 %</b></div>
+                <div class="barra-fila"><span>Rueda de negocios</span><div class="barra"><i style="width:31%"></i></div><b>31 %</b></div>
+              </div>
+              <div class="caja">
+                <h4>Conversión a servicios de la CCB</h4>
+                <div class="barra-fila"><span>Talleres y eventos</span><div class="barra roja"><i style="width:22%"></i></div><b>22 %</b></div>
+                <div class="barra-fila"><span>Renovación a tiempo</span><div class="barra roja"><i style="width:18%"></i></div><b>18 %</b></div>
+                <div class="barra-fila"><span>Pasan a Escala IA</span><div class="barra roja"><i style="width:12%"></i></div><b>12 %</b></div>
+                <div class="alerta-ia"><span>✦</span><div><b>Recomendación de la IA</b>312 empresarios terminaron «Precios y caja» y cumplen el perfil para CCB Escala IA. ¿Enviar invitación?</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Insights -->
+          <div class="vista" id="v-insights">
+            <h3>Qué necesitan los empresarios</h3>
+            <p class="sub">La IA agrupa automáticamente las preguntas y conversaciones para detectar necesidades y tendencias. Cifras ilustrativas.</p>
+            <div class="rejilla-2">
+              <div class="caja">
+                <h4>Temas más consultados esta semana <span class="estado generando">IA</span></h4>
+                <div class="barra-fila"><span>Facturación electrónica</span><div class="barra"><i style="width:88%"></i></div><b>1.120</b></div>
+                <div class="barra-fila"><span>Cómo fijar precios</span><div class="barra"><i style="width:70%"></i></div><b>894</b></div>
+                <div class="barra-fila"><span>Créditos y financiación</span><div class="barra"><i style="width:61%"></i></div><b>776</b></div>
+                <div class="barra-fila"><span>Vender en Instagram</span><div class="barra"><i style="width:52%"></i></div><b>663</b></div>
+                <div class="barra-fila"><span>Contratar empleados</span><div class="barra"><i style="width:34%"></i></div><b>431</b></div>
+                <div class="alerta-ia"><span>⚠</span><div><b>Demanda no cubierta</b>«Créditos y financiación» crece un 38 % y no existe una ruta específica. La IA propone crear la ruta «Prepárate para pedir un crédito».</div></div>
+              </div>
+              <div class="caja">
+                <h4>Intensidad de uso por zona (ilustrativo)</h4>
+                <div class="mapa" id="mapa"></div>
+                <div class="alerta-ia"><span>✦</span><div><b>Alerta temprana</b>En dos municipios de la jurisdicción, las panaderías y tiendas preguntan por la caída de ventas. Se sugiere un taller focalizado.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fábrica -->
+          <div class="vista" id="v-fabrica">
+            <h3>Fábrica de contenidos con IA</h3>
+            <p class="sub">La IA convierte los cursos, guías y webinars de la CCB en microlecciones por sector. Nada se publica sin aprobación humana.</p>
+            <div class="subida"><span class="ico">⬆️</span><div><b>Webinar «Finanzas para tu negocio» (52 min, MP4)</b><br><span style="color:var(--gris);font-size:14px">La IA lo transcribió, lo dividió en 9 microlecciones y generó variantes para 4 sectores.</span></div></div>
+            <table class="tabla">
+              <thead><tr><th>Microlección</th><th>Variantes</th><th>Fuente</th><th>Estado</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><b>¿Cuánto te cuesta de verdad tu producto?</b><br><small style="color:var(--gris)">Audio 2 min + reto con cifras</small></td><td>Panadería · Peluquería · Taller · Tienda</td><td>Webinar, min 04–11</td><td><span class="estado revision">En revisión</span></td><td><button class="mini-btn primario">Aprobar</button></td></tr>
+                <tr><td><b>Separa la plata del negocio y la de la casa</b><br><small style="color:var(--gris)">Infografía + pregunta</small></td><td>4 sectores</td><td>Webinar, min 12–18</td><td><span class="estado aprobado">Publicado</span></td><td><button class="mini-btn">Ver</button></td></tr>
+                <tr><td><b>Tu punto de equilibrio en 3 pasos</b><br><small style="color:var(--gris)">Video corto + calculadora</small></td><td>4 sectores</td><td>Webinar, min 19–27</td><td><span class="estado generando">Generando…</span></td><td><button class="mini-btn">Vista previa</button></td></tr>
+                <tr><td><b>Factura electrónica sin miedo</b><br><small style="color:var(--gris)">Audio + lista de chequeo</small></td><td>General</td><td>Guía institucional (ilustrativo)</td><td><span class="estado revision">En revisión</span></td><td><button class="mini-btn primario">Aprobar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Rutas -->
+          <div class="vista" id="v-rutas">
+            <h3>Diseñador visual de rutas</h3>
+            <p class="sub">Basado en el diseñador de flujos de la plataforma Escuela por WhatsApp: bloques, preguntas, condiciones y refuerzos, ahora con nodos de IA.</p>
+            <div class="flujo">
+              <div class="flujo-fila">
+                <div class="nodo rojo"><b>Inicio</b><span>QR en la renovación de la matrícula</span></div>
+                <div class="conector"></div>
+                <div class="nodo ia"><b>✦ Diagnóstico IA</b><span>6 preguntas · perfil y sector</span></div>
+                <div class="conector"></div>
+                <div class="nodo"><b>Lección 1</b><span>Audio 2 min · costos</span></div>
+                <div class="conector"></div>
+                <div class="nodo ia"><b>✦ Reto evaluado por IA</b><span>Cifras, foto o audio</span></div>
+                <div class="conector"></div>
+                <div class="nodo"><b>¿Nota ≥ 70?</b><span>Condición Sí/No</span></div>
+              </div>
+              <div class="ramas">
+                <div class="nodo"><b>No → Refuerzo</b><span>Explicación alternativa generada por IA</span></div>
+                <div class="nodo"><b>Sí → Lección 2</b><span>Siguiente paso de la ruta</span></div>
+                <div class="nodo ia"><b>✦ Sin respuesta 72 h</b><span>Reenganche: cambia formato y horario</span></div>
+              </div>
+            </div>
+            <div class="nota-base">🧩 <span>La plataforma <b>Escuela por WhatsApp</b> ya tiene en su versión de prueba: programas, cursos, grupos, bloques con preguntas y refuerzo, avisos por inactividad, atención humana, certificados y reportes. CCB Aprende IA le suma la capa de inteligencia artificial.</span></div>
+          </div>
+
+          <!-- Atención -->
+          <div class="vista" id="v-atencion">
+            <h3>Atención humana</h3>
+            <p class="sub">La IA detecta cuándo un caso necesita a una persona, pausa el bot y entrega al asesor un resumen listo.</p>
+            <div class="casos">
+              <div class="caso"><div class="avatar">JR</div><div><b>Jorge R. · Taller de motos · Bosa</b><p>Pregunta por un embargo y una deuda con la DIAN.</p><div class="resumen-ia">✦ Resumen IA: tema tributario y legal fuera del alcance del tutor. Se sugiere remitir a orientación jurídica.</div></div><span class="prioridad alta">Alta</span></div>
+              <div class="caso"><div class="avatar">LP</div><div><b>Luz P. · Confecciones · Soacha (ilustrativo)</b><p>Quiere exportar y pregunta por requisitos.</p><div class="resumen-ia">✦ Resumen IA: terminó 3 rutas, ventas estables y perfil apto para internacionalización. Se sugiere CCB Escala IA.</div></div><span class="prioridad media">Media</span></div>
+              <div class="caso"><div class="avatar">AM</div><div><b>Andrés M. · Tienda · Suba</b><p>Expresa frustración por las ventas bajas.</p><div class="resumen-ia">✦ Resumen IA: señales de desánimo y riesgo de cierre. Se sugiere una llamada del asesor en las próximas 24 h.</div></div><span class="prioridad alta">Alta</span></div>
+            </div>
+          </div>
+
+          <!-- Calidad -->
+          <div class="vista" id="v-calidad">
+            <h3>Calidad y supervisión de la IA</h3>
+            <p class="sub">Cada respuesta se evalúa automáticamente y por muestreo humano. IA responsable, transparente y con fuentes.</p>
+            <div class="kpis">
+              <div class="kpi"><span>Respuestas con fuente</span><b>98,7 %</b><small>▲ meta 95 %</small></div>
+              <div class="kpi"><span>Revisadas por humanos</span><b>1.250</b><small>muestreo semanal</small></div>
+              <div class="kpi"><span>Fuera de alcance remitidas</span><b>100 %</b><small>legal, tributario, salud</small></div>
+              <div class="kpi"><span>Intentos de abuso bloqueados</span><b>37</b><small>inyección y suplantación</small></div>
+            </div>
+            <div class="caja">
+              <h4>Reglas del tutor</h4>
+              <div class="barra-fila"><span>Responde solo con fuentes de la CCB</span><div class="barra"><i style="width:100%"></i></div><b>✓</b></div>
+              <div class="barra-fila"><span>Avisa que es un asistente de IA</span><div class="barra"><i style="width:100%"></i></div><b>✓</b></div>
+              <div class="barra-fila"><span>Datos personales protegidos (Ley 1581)</span><div class="barra"><i style="width:100%"></i></div><b>✓</b></div>
+              <div class="barra-fila"><span>Escala a humano ante riesgo</span><div class="barra"><i style="width:100%"></i></div><b>✓</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="arquitectura" class="fondo-suave">
+  <div class="contenedor">
+    <div class="titulo-sec">
+      <span class="sobre">Cómo funciona</span>
+      <h2>Una base que ya existe y una capa de IA que la transforma</h2>
+      <p>CCB Aprende IA se construye sobre la plataforma Escuela por WhatsApp, que ya opera en versión de prueba, y se integra con los sistemas de la Cámara.</p>
+    </div>
+    <div class="capas">
+      <div class="capa canal"><h3>Canales<small>Donde está el empresario</small></h3><div class="items"><span>WhatsApp Business Platform oficial</span><span>Número verificado de la CCB</span><span>QR en sedes y renovaciones</span><span>Portal y redes de la CCB</span></div></div>
+      <div class="capa ia"><h3>Capa de inteligencia artificial<small>✦ El corazón de la solución</small></h3><div class="items"><span>Tutor con IA generativa</span><span>RAG con fuentes y citas</span><span>Rutas adaptativas</span><span>Evaluación multimodal: voz, foto y texto</span><span>Predicción de abandono</span><span>Recomendación de oportunidades</span><span>Fábrica de contenidos</span><span>Analítica de necesidades</span><span>Supervisión y calidad de la IA</span></div></div>
+      <div class="capa base"><h3>Escuela por WhatsApp<small>Base funcional existente</small></h3><div class="items"><span>Programas, cursos y grupos</span><span>Diseñador visual de flujos</span><span>Preguntas, intentos y refuerzo</span><span>Avisos por inactividad</span><span>Atención humana</span><span>Certificados</span><span>Reportes Excel y PDF</span></div></div>
+      <div class="capa"><h3>Sistemas de la CCB<small style="color:var(--azul)">Integraciones por validar</small></h3><div class="items"><span>CRM de empresarios</span><span>Agenda de eventos y convocatorias</span><span>Repositorio de cursos</span><span>Gobierno de datos y ciberseguridad</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="piloto" class="fondo-celeste">
+  <div class="contenedor">
+    <div class="titulo-sec">
+      <span class="sobre">Piloto medible</span>
+      <h2>90 días para demostrar impacto antes de escalar</h2>
+      <p>Metas propuestas, por validar con la Cámara de Comercio de Bogotá.</p>
+    </div>
+    <div class="metas">
+      <div class="meta"><b>3.000</b><span>empresarios inscritos</span></div>
+      <div class="meta"><b>≥ 35 %</b><span>finalizan su ruta</span></div>
+      <div class="meta"><b>≥ 50 %</b><span>aplican retos en su negocio</span></div>
+      <div class="meta"><b>≥ 4,3</b><span>de satisfacción sobre 5</span></div>
+      <div class="meta"><b>≥ 15 %</b><span>usan otro servicio de la CCB</span></div>
+      <div class="meta"><b>≥ 95 %</b><span>de respuestas con fuente correcta</span></div>
+    </div>
+    <div class="linea-tiempo">
+      <div class="hito"><i>1</i><b>Semanas 1–4</b><span>Descubrimiento, contenidos y sectores piloto</span></div>
+      <div class="hito"><i>2</i><b>Semanas 5–6</b><span>Configuración, IA y pruebas con usuarios</span></div>
+      <div class="hito"><i>3</i><b>Semanas 7–12</b><span>Operación con empresarios reales</span></div>
+      <div class="hito"><i>4</i><b>Semana 13</b><span>Resultados y decisión de escalar</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div><b>CCB Aprende IA</b> · Prototipo conceptual de una escuela empresarial con IA por WhatsApp.<br>Primera de tres propuestas: Aprende IA, Escala IA y Conecta IA.</div>
+    <div>Propuesta para la Cámara de Comercio de Bogotá.<br>No es un servicio oficial de la CCB. Datos ilustrativos.</div>
+  </div>
+</footer>
+
+<script>
+const DIAS = [
+  {d:"Día 1", t:"Bienvenida y diagnóstico", hora:"9:14", msgs:[
+    {f:"Hoy"},
+    {y:1,x:"Hola 👋 Vi el QR cuando renové la matrícula"},
+    {b:1,x:"¡Hola! Soy tu profesor de IA de la Cámara de Comercio de Bogotá 🤖. Te enseño en 5 minutos al día a hacer crecer tu negocio.<br><br>Antes de empezar, ¿autorizas el tratamiento de tus datos según nuestra política?", op:["Sí, autorizo","Ver política"]},
+    {y:1,x:"Sí, autorizo"},
+    {b:1,x:"¡Gracias! Cuéntame, ¿a qué se dedica tu negocio? Puedes responder con un audio 🎤"},
+    {y:1,audio:"0:14",tr:"Tengo una panadería en Kennedy, somos tres, llevamos cuatro años, pero no tengo redes y las ventas están quietas."},
+    {b:1,x:"Entendido, Marta 🥖. Con lo que me cuentas armé tu ruta:<br><br><b>«Vende más en tu barrio y en redes, en 15 días»</b><br>1. Pon bien tus precios<br>2. Tu vitrina vende<br>3. Instagram para tu panadería<br>4. Fideliza a tus clientes<br><br>¿A qué hora prefieres tu lección?", op:["7:00 a. m.","12:00 m.","7:00 p. m."]},
+    {y:1,x:"7:00 p. m."}
+  ], ia:[
+    ["🎙️","Transcribe el audio","Convierte la nota de voz a texto en español colombiano."],
+    ["🧠","Perfila el negocio","Detecta: panadería, 3 empleados, 4 años, sin redes, ventas estancadas."],
+    ["🧭","Genera una ruta a la medida","Elige 4 módulos del catálogo de la CCB según su sector y su objetivo."],
+    ["🔐","Registra el consentimiento","Guarda la autorización de datos con fecha y versión de la política."]
+  ]},
+  {d:"Día 3", t:"Lección con sus propios números", hora:"19:00", msgs:[
+    {f:"Miércoles"},
+    {b:1,x:"🔔 Hola Marta, tu lección de hoy: <b>¿Cuánto te cuesta de verdad tu pan?</b> (2 min)"},
+    {b:1,audio:"2:03"},
+    {b:1,x:"💪 <b>Reto:</b> cuéntame cuánto te cuesta hacer tu producto estrella y a cuánto lo vendes."},
+    {y:1,audio:"0:22",tr:"El pan aliñado. La harina, los huevos y la mantequilla me salen como a 620 por pan, el gas unos 50 y lo vendo a 800."},
+    {b:1,x:"¡Muy bien, Marta! 👏 Hice las cuentas:<br><br>Costo de ingredientes y gas: <b>$670</b><br>Mano de obra estimada: <b>$50</b><br>Ganancia: <b>solo $80 por pan</b> 😬<br><br>Si lo subes a <b>$1.000</b> sigues por debajo del promedio de tu zona y ganas 3,5 veces más.", fuente:"📘 Fuente: Curso «Finanzas para tu negocio», CCB (ilustrativo)"},
+    {y:1,x:"Uy no sabía que ganaba tan poquito 😮"}
+  ], ia:[
+    ["⏰","Envía en su horario","La lección llega a las 7:00 p. m., la hora que eligió Marta."],
+    ["🎙️","Entiende las cifras habladas","Extrae costos y precio del audio y los estructura."],
+    ["🧮","Calcula con sus datos","Costo unitario, margen y escenario de precio, sin ejemplos genéricos."],
+    ["📚","Cita la fuente","La explicación se apoya en un contenido oficial de la CCB."]
+  ]},
+  {d:"Día 6", t:"Tutor 24/7 con fuentes", hora:"23:07", msgs:[
+    {f:"Sábado"},
+    {y:1,x:"Profe una pregunta, ¿yo tengo que hacer factura electrónica? 🤔"},
+    {b:1,x:"Buena pregunta, Marta. Según la guía, depende de tu régimen y de tus ingresos. Para negocios como el tuyo, lo más común es:<br><br>✅ Revisar tu responsabilidad en el RUT<br>✅ Si estás obligada, existe una opción gratuita<br>✅ No necesitas comprar un software costoso para empezar", fuente:"📘 Fuente: Guía de facturación electrónica, CCB (ilustrativo) · Orientación general, no reemplaza la asesoría tributaria"},
+    {b:1,x:"🗓️ El <b>jueves a las 6:00 p. m.</b> hay un taller virtual de la Cámara sobre este tema. ¿Te inscribo?", op:["Sí, inscríbeme","Ahora no"]},
+    {y:1,x:"Sí, inscríbeme"},
+    {b:1,x:"¡Listo! ✅ Te recordaré una hora antes."}
+  ], ia:[
+    ["🌙","Responde a las 11:07 p. m.","Atención inmediata fuera del horario de oficina."],
+    ["🔎","Busca en fuentes oficiales (RAG)","Solo responde con contenidos verificados de la CCB y cita la fuente."],
+    ["⚖️","Reconoce los límites","Aclara que es orientación general y no asesoría tributaria."],
+    ["🎯","Recomienda una oportunidad","Conecta la duda con un taller real de la agenda de la CCB."]
+  ]},
+  {d:"Día 9", t:"Reto con foto y contenido generado", hora:"19:12", msgs:[
+    {f:"Martes"},
+    {b:1,x:"💪 <b>Reto de hoy:</b> tómale una foto a tu vitrina como la ve un cliente desde la calle 📸"},
+    {y:1,foto:true},
+    {b:1,x:"¡Se ve rico, Marta! 🤤 Tres cambios para vender más:<br><br>1️⃣ Pon el pan aliñado a la altura de los ojos: es tu producto con mejor margen.<br>2️⃣ Agrega precios visibles: los clientes compran más cuando no tienen que preguntar.<br>3️⃣ Ilumina la bandeja de la izquierda, que se ve oscura."},
+    {b:1,x:"✍️ Y te escribí tu primera publicación para Instagram:<br><br><i>«¡Recién salido del horno! 🥖 Nuestro pan aliñado, hecho cada mañana en Kennedy desde hace 4 años. Te esperamos 🧡 #PanaderíaDeBarrio #Kennedy»</i>", op:["Me gusta","Hazla más corta"]},
+    {y:1,x:"Me encanta, ya la publico 🙌"}
+  ], ia:[
+    ["👁️","Analiza la imagen","Evalúa la exhibición, la iluminación y la visibilidad de los productos."],
+    ["🔗","Conecta con lo aprendido","Prioriza el pan aliñado, el producto de mejor margen según el día 3."],
+    ["✍️","Genera contenido para su negocio","Redacta una publicación con su tono, su barrio y su historia."],
+    ["📈","Registra el reto aplicado","Cuenta como evidencia de aplicación real para los indicadores."]
+  ]},
+  {d:"Día 12", t:"Predicción de abandono y reenganche", hora:"12:30", msgs:[
+    {f:"Viernes"},
+    {b:1,x:"🔔 Lección: <b>Fideliza a tus clientes con una tarjeta de puntos</b>"},
+    {f:"3 días sin respuesta"},
+    {b:1,x:"Hola Marta 👋 Sé que estos días son de mucho trabajo en la panadería. ¿Te mando la lección de hoy en un <b>audio de 1 minuto</b> para que la escuches mientras horneas?", op:["Sí, en audio","Mejor el domingo"]},
+    {y:1,x:"Sí, en audio porfa, ando a mil 😅"},
+    {b:1,audio:"1:00"},
+    {y:1,x:"Buenísima la idea de la tarjeta, la voy a hacer 💡"}
+  ], ia:[
+    ["📉","Predice el abandono","Detecta 3 días de inactividad y un alto riesgo de que deje la ruta."],
+    ["🔄","Cambia el formato","Ofrece la lección en audio corto en lugar de texto."],
+    ["🕐","Ajusta el horario","Prueba el mediodía, cuando respondió más rápido otras veces."],
+    ["❤️","Usa un tono empático","Reconoce la carga de trabajo sin presionar."]
+  ]},
+  {d:"Día 15", t:"Certificado y siguiente paso", hora:"19:05", msgs:[
+    {f:"Lunes"},
+    {b:1,x:"🎉 ¡Felicitaciones, Marta! Terminaste tu ruta <b>«Vende más en tu barrio y en redes»</b>."},
+    {b:1,cert:true},
+    {b:1,x:"📊 Tu avance en 15 días:<br>✅ Precio del pan aliñado ajustado<br>✅ Vitrina renovada<br>✅ Primera publicación en Instagram<br>✅ Tarjeta de puntos en marcha"},
+    {b:1,x:"🚀 Estás lista para el siguiente nivel: <b>CCB Escala IA</b>, tu equipo de expertos de IA que te arma un plan de crecimiento de 90 días.", op:["¡Quiero empezar!","Más información"]},
+    {y:1,x:"¡Quiero empezar! 🙌"}
+  ], ia:[
+    ["🏅","Emite el certificado","Certificado digital verificable de la CCB al completar la ruta."],
+    ["📊","Resume el impacto","Consolida los retos aplicados en el negocio, no solo las lecciones vistas."],
+    ["🚀","Recomienda el siguiente paso","Su perfil y avance la hacen apta para CCB Escala IA."],
+    ["🗺️","Alimenta la inteligencia de la CCB","Sus aprendizajes y necesidades se suman a la analítica agregada y anónima."]
+  ]}
+];
+
+const $ = s => document.querySelector(s);
+const msgs = $("#mensajes"), eventos = $("#eventos");
+let actual = 0, timers = [];
+
+function limpiar(){ timers.forEach(clearTimeout); timers = []; }
+
+function burbuja(m, hora){
+  if (m.f){ const e=document.createElement("div"); e.className="fecha"; e.textContent=m.f; return e; }
+  const e = document.createElement("div");
+  e.className = "msg " + (m.y ? "yo" : "bot");
+  let h = "";
+  if (m.audio) h += `<div class="audio"><span class="play">▶</span><span class="onda"></span><small>${m.audio}</small></div>` + (m.tr ? `<span class="transcripcion">✦ Transcrito por IA: «${m.tr}»</span>` : "");
+  if (m.foto) h += `<div class="foto">🥐🥖🍞</div>`;
+  if (m.cert) h += `<div class="tarjeta-cert"><b>CERTIFICADO DIGITAL</b><div style="font-weight:800;font-size:15px;margin:4px 0">Marta · Panadería de barrio</div><small>Ruta «Vende más en tu barrio y en redes» · 15 días · Código verificable</small></div>`;
+  if (m.x) h += m.x;
+  if (m.fuente) h += `<span class="fuente">${m.fuente}</span>`;
+  if (m.op) h += `<div class="opciones">${m.op.map(o=>`<span>${o}</span>`).join("")}</div>`;
+  h += `<span class="hora">${hora}</span>`;
+  e.innerHTML = h;
+  return e;
+}
+
+function eventoIA(ev, i){
+  const e = document.createElement("div");
+  e.className = "evento"; e.style.animationDelay = (i*0.05)+"s";
+  e.innerHTML = `<span class="ico">${ev[0]}</span><div><b>${ev[1]}</b><span>${ev[2]}</span></div>`;
+  return e;
+}
+
+function mostrar(i, animar){
+  limpiar(); actual = i;
+  const dia = DIAS[i];
+  document.querySelectorAll(".dia").forEach((b,k)=>b.classList.toggle("activo",k===i));
+  $("#titulo-dia").textContent = `${dia.d} · ${dia.t}`;
+  $("#reloj").textContent = dia.hora;
+  msgs.innerHTML = ""; eventos.innerHTML = "";
+  const [hh,mm] = dia.hora.split(":").map(Number);
+  const horaDe = k => { const t = hh*60+mm+k; return `${Math.floor(t/60)%24}:${String(t%60).padStart(2,"0")}`; };
+  if (!animar){
+    dia.msgs.forEach((m,k)=>msgs.appendChild(burbuja(m,horaDe(k))));
+    dia.ia.forEach((ev,k)=>eventos.appendChild(eventoIA(ev,k)));
+    msgs.scrollTop = msgs.scrollHeight;
+    return;
+  }
+  let t = 300, nIA = 0;
+  const pasoIA = Math.max(1, Math.floor(dia.msgs.length / dia.ia.length));
+  dia.msgs.forEach((m,k)=>{
+    const esBot = m.b;
+    if (esBot){
+      timers.push(setTimeout(()=>{
+        const typ = document.createElement("div"); typ.className="escribiendo"; typ.id="typ";
+        typ.innerHTML="<i></i><i></i><i></i>"; msgs.appendChild(typ); msgs.scrollTop=msgs.scrollHeight;
+        $("#estado-chat").textContent="escribiendo…";
+      }, t));
+      t += 900;
+    }
+    timers.push(setTimeout(()=>{
+      const typ = $("#typ"); if (typ) typ.remove();
+      $("#estado-chat").textContent="en línea";
+      msgs.appendChild(burbuja(m,horaDe(k))); msgs.scrollTop=msgs.scrollHeight;
+      if ((k+1) % pasoIA === 0 && nIA < dia.ia.length){ eventos.appendChild(eventoIA(dia.ia[nIA], 0)); nIA++; }
+    }, t));
+    t += m.f ? 400 : 1100;
+  });
+  timers.push(setTimeout(()=>{ while(nIA < dia.ia.length){ eventos.appendChild(eventoIA(dia.ia[nIA],0)); nIA++; } }, t));
+}
+
+const cont = $("#dias");
+DIAS.forEach((d,i)=>{ const b=document.createElement("button"); b.className="dia"; b.textContent=d.d; b.onclick=()=>mostrar(i,true); cont.appendChild(b); });
+$("#reproducir").onclick = ()=>mostrar(actual,true);
+$("#siguiente").onclick = ()=>mostrar((actual+1)%DIAS.length,true);
+mostrar(0,false);
+
+// Consola
+document.querySelectorAll("#lateral button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#lateral button").forEach(x=>x.classList.remove("activo"));
+  document.querySelectorAll(".vista").forEach(v=>v.classList.remove("activa"));
+  b.classList.add("activo"); document.getElementById(b.dataset.vista).classList.add("activa");
+});
+
+// Mapa ilustrativo
+const zonas=[["Kennedy",.95],["Suba",.85],["Bosa",.8],["Engativá",.7],["Ciudad Bolívar",.65],["Usaquén",.4],["Chapinero",.45],["Fontibón",.5],["Soacha*",.75],["Zipaquirá*",.35],["Facatativá*",.3],["Fusagasugá*",.55],["Chía*",.4],["Usme",.6],["Teusaquillo",.35]];
+const mapa=$("#mapa");
+zonas.forEach(([n,v])=>{ const d=document.createElement("div"); d.textContent=n; d.style.background=`rgba(221,0,52,${0.25+v*0.75})`; mapa.appendChild(d); });
+const nota=document.createElement("small"); nota.style.cssText="display:block;margin-top:8px;color:var(--gris);font-size:11.5px"; nota.textContent="* Municipio de Cundinamarca. Intensidad ilustrativa."; mapa.after(nota);
+
+// Navegación activa
+const enlaces=[...document.querySelectorAll(".nav ul a")];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ enlaces.forEach(a=>a.classList.toggle("activo",a.getAttribute("href")==="#"+e.target.id)); } }),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section[id]").forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
